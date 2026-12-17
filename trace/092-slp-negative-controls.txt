@@ -1,0 +1,24 @@
+2026-12-17 20:34:51 UTC
+set -e
+mkdir -p tmp/slp/controls
+cp -R release/{submission,audit} tmp/slp/controls/
+cd tmp/slp/controls
+sed -i '' 's/MATRIX = ((2, -1, 4), (4, -1, 1)/MATRIX = ((2, -1, 4), (2, -1, 4)/' submission/multiplications.py
+if python3.12 -IBS submission/multiplications.py >case1 2>&1; then exit 1;fi;tail -1 case1
+cp ../../../release/submission/multiplications.py submission/multiplications.py
+sed -i '' 's/+ (a\[35\] \* b\[26\])/- (a[35] * b[26])/' submission/multiplications.py
+if python3.12 -IBS audit/oracle.py >case2 2>&1;then exit 2;fi;tail -1 case2
+cp ../../../release/submission/multiplications.py submission/multiplications.py
+sed -i '' 's/A(12) \* B(24) + A(13)/A(12) * B(24) - A(13)/' submission/chart.hpp
+clang++ -O3 -std=c++17 audit/tangents.cpp -o check_tangent
+if ./check_tangent | python3.12 -IBS audit/tangents.py >case3 2>&1; then exit 3;fi;tail -1 case3
+sed -i '' 's/400, seed/1, seed/' submission/forms.hpp
+clang++ -O3 -std=c++17 submission/additions.cpp -o check_short
+if ./check_short >case4 2>&1;then exit 4;fi;tail -1 case4
+echo 'Four controls rejected'
+ArithmeticError: singular base point
+ArithmeticError: oracle mismatch
+ArithmeticError: mismatch at 135, seed 91, sample 0
+FAIL  zero-locus restriction kernel
+Four controls rejected
+2026-12-17 20:34:57 UTC

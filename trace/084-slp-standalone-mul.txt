@@ -1,0 +1,8 @@
+2026-12-17 20:26:45 UTC
+ruff format --no-cache --line-length 100 release/submission/multiplications.py; python3.12 -IS release/submission/multiplications.py
+1 file reformatted
+Three channel matrices have rank three.
+Independent triples 168. One-sided lines 72. Simple pole evaluations 504.
+Rejected 1+2+4 partitions 7560. Independent joint numerator tests 12.
+PASS  mul_div >= 9 in each tier.
+2026-12-17 20:26:46 UTC

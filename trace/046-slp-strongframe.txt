@@ -1,0 +1,3 @@
+2026-12-17 19:36:57 UTC
+clang++ -O3 -march=native -std=c++17 -DP=31 work/slp/dirs.cpp -o tmp/slp/dir31; nice -n 10 python3.12 -B work/slp/sample.py 31 6
+2026-12-17 19:37:05 UTC

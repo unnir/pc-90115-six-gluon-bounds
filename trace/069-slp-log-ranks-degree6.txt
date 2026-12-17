@@ -1,0 +1,4 @@
+2026-12-17 20:14:11 UTC
+nice -n 10 tmp/py -c 'import sys;sys.path.insert(0,"work/slp");from extodd import upper;upper(6,101)'
+upper 101 6 100947 87462 13485 Counter({'plucker': 77208, 'momentum': 9824, 'row': 430, 'triple': 0})
+2026-12-17 20:18:57 UTC

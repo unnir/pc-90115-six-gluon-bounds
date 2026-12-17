@@ -1,0 +1,18 @@
+2026-12-17 19:16:32 UTC
+set -e
+gh api repos/radiatus-generis/six-gluon-amplitude-slp/git/trees/d9de6e4b5b86f9752d3da2d39a85850bb1c0368d\?recursive=1 >inputs/slp/tree.json
+gh api repos/DelicateNorman/pc-90115/git/trees/96d07aa199a6c6703904e7408baf28463b480fbf\?recursive=1 > inputs/slp/tree2.json
+python3.12 - <<'PY'
+import json
+for T in ['tree','tree2']:
+ v=json.load(open('inputs/slp/'+T+'.json'));print(v['sha'],v['truncated'])
+ print(' '.join(t['path'] for t in v['tree'] if t['type']=='blob')[:1100])
+PY
+cat inputs/slp/issues.json; head -10 inputs/slp/1108.md; grep -iE 'Tier |(?:evised|goal|stronger|improve|eference)' inputs/slp/1108.md | tail -11
+d9de6e4b5b86f9752d3da2d39a85850bb1c0368d False
+.gitignore LICENSE README.md SHA256SUMS baselines_submission.json challenger_submission.json instances.json scripts/build_baselines.py scripts/optimize_slp.py src/__init__.py src/check.py src/kinematics.py src/oracle.py src/slp.py tests/test_slp.py trajectory/redacted_trajectory.md
+96d07aa199a6c6703904e7408baf28463b480fbf False
+LICENSE README.md check_output.txt checks.txt controls.py cycles.py expanded.txt generate.py identity.py log.md proof.md proof.pdf style.tex submission/submission.json support.py trace/actions.jsonl
+[{"createdAt":"2026-12-16T16:07:01Z","number":1686,"state":"CLOSED","title":"[PC-90115] Solution: 41 multiplications or divisions for the alternating six-gluon amplitude"},{"createdAt":"2026-12-16T16:49:41Z","number":1710,"state":"CLOSED","title":"[PC-90115] Solution: Six-gluon circuits at (41,64) and (89,126) combined, with paired-channel lower bounds"},{"createdAt":"2026-12-15T15:00:13Z","number":1108,"state":"OPEN","title":"[New problem] Minimal-operation prime-independent Q-SLP evaluation of six-gluon tree-level NMHV scattering amplitudes"}]
+[Original issue excerpt omitted. See issue 1108.]
+2026-12-17 19:16:33 UTC

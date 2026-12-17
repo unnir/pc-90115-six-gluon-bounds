@@ -1,0 +1,8 @@
+2026-12-17 21:03:34 UTC
+ruff format --no-cache --line-length 100 release/audit/lines.py
+nice -n 10 python3.12 -IBS release/audit/lines.py
+1 file reformatted
+PASS  Explicit spinors reproduce the 30 bracket pencils on all 11 lines.
+PASS  Three oracle outputs agree on 6072 regular field cases. Skipped 0 singular cases.
+PASS  All 942 distinct directions in the cubic test agree with direct series.
+2026-12-17 21:03:40 UTC

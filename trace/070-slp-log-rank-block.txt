@@ -1,0 +1,63 @@
+2026-12-17 20:15:29 UTC
+clang++ -O3 -march=native -std=c++17 -dynamiclib -DBLAS_FAST -DACCELERATE_NEW_LAPACK work/slp/rank.cpp -framework Accelerate -o tmp/slp/rankblas.dylib &&
+clang++ -O3 -march=native -std=c++17 -dynamiclib work/slp/rank.cpp -o tmp/slp/rankint.dylib && nice -n 10 tmp/py work/slp/fasttest.py &&
+for i in '4 0 345' '4 0 0 345' '5 0 1850' '5 0 0 1850';do nice -n 10 tmp/py work/slp/fasttest.py ${=i}; done
+rank 115 gap 75 sec 0.0
+rank 115 gap 75 sec 0.0
+rank 200 gap 445 sec 0.0
+rank 200 gap 445 sec 0.01
+rank 189 gap 12 sec 0.0
+rank 189 gap 12 sec 0.0
+rank 56 gap 22 sec 0.0
+rank 56 gap 22 sec 0.0
+rank 129 gap 131 sec 0.0
+rank 129 gap 131 sec 0.0
+rank 170 gap 160 sec 0.0
+rank 170 gap 160 sec 0.0
+rank 136 gap 254 sec 0.0
+rank 136 gap 254 sec 0.0
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+stack (5175, 4857) sec 1.9
+Traceback (most recent call last):
+  File "work/slp/fasttest.py", line 22, in <module>
+    else:rank(run(int(sys.argv[1]),list(map(int,sys.argv[2:])),0),1)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "work/slp/fasttest.py", line 7, in rank
+    assert X.flags.c_contiguous and X.dtype==np.uint8 and X.max()<101
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+stack (5175, 4857) sec 1.8
+Traceback (most recent call last):
+  File "work/slp/fasttest.py", line 22, in <module>
+    else:rank(run(int(sys.argv[1]),list(map(int,sys.argv[2:])),0),1)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "work/slp/fasttest.py", line 7, in rank
+    assert X.flags.c_contiguous and X.dtype==np.uint8 and X.max()<101
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+upper 101 5 33649 22880 10769 Counter({'plucker': 20280, 'momentum': 2537, 'row': 63, 'triple': 0})
+stack (11100, 10769) sec 22.4
+Traceback (most recent call last):
+  File "work/slp/fasttest.py", line 22, in <module>
+    if len(sys.argv)==1:trial()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "work/slp/fasttest.py", line 7, in rank
+    lib.getrank.restype=c_int
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError
+upper 101 5 33649 22880 10769 Counter({'plucker': 20280, 'momentum': 2537, 'row': 63, 'triple': 0})
+stack (11100, 10769) sec 24.9
+step 64 rank 64 cpu 20.61
+step 1088 rank 1088 cpu 22.20
+step 2112 rank 2112 cpu 23.31
+step 3136 rank 3133 cpu 24.23
+step 4160 rank 4157 cpu 24.96
+step 5184 rank 5180 cpu 25.51
+step 6208 rank 6203 cpu 25.92
+step 7232 rank 7227 cpu 26.22
+step 8256 rank 8247 cpu 26.43
+step 9280 rank 9270 cpu 26.56
+step 10304 rank 10290 cpu 26.61
+rank 10701 gap 68 sec 10.12
+2026-12-17 20:16:45 UTC

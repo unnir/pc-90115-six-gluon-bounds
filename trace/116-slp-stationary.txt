@@ -1,0 +1,23 @@
+2026-12-17 21:04:54 UTC
+set -e
+python3.12 -IBS tmp/slp/integrate_quartic.py
+ruff format --no-cache --line-length 100 release/submission/directions.py release/audit/lines.py
+nice -n 10 python3.12 -IBS release/submission/directions.py
+nice -n 10 python3.12 -IBS release/audit/lines.py
+2 files reformatted
+Generic full line   simple poles 18   cancellations 0
+Joint boundary after six freezes   full-rank tests 286
+Joint degree patterns 43   fourth-power nullities [(0, 10), (1, 26), (2, 7)]
+  remaining nullity after cubic constraints 0
+Stationary EH   two projective candidates   geometric tails 0
+PASS  mul_div >= 10 in the joint tier.
+Boundary after seven freezes   full-rank tests 455
+Degree patterns 13311   orbits 624
+  empty slice 584   misses boundary 15   isolated 7
+  pure slice 9   residual 9
+  relabelings 240   degree failures 120   residue failures 120
+PASS  mul_div >= 10 in the alternating tier.
+PASS  Explicit spinors reproduce the 30 bracket pencils on all 11 lines.
+PASS  Three oracle outputs agree on 6072 regular field cases. Skipped 0 singular cases.
+PASS  All 942 distinct test directions agree through order four.
+2026-12-17 21:05:06 UTC

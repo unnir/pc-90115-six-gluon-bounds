@@ -1,0 +1,45 @@
+2026-12-17 20:50:01 UTC
+nice -n 10 tmp/py work/slp/cand.py
+shifts 12
+candidate 1 1 0 (12, 23, 34, 16, -45, -56, 1, 2) (1, 2, 3)
+    shift [56, -34, 3] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+candidate 2 1 0 (12, 23, 34, 45, 56, -12, -16, 1) (1, 2, 3)
+    shift [16, -45, 2] nonradial tangent dims 0 0 0 lines 0 endpoint ?
+    shift [16, -23, 3] nonradial tangent dims 1 1 1 lines 1 endpoint [-34, -45, -56, 2, 3]
+candidate 5 2 1 (12, 23, 34, 45, 16, -45, -56, 1) (1, 2, 3)
+    shift [56, -34, 3] nonradial tangent dims 1 1 1 lines 1 endpoint [-12, -23, -34, -16, 2, 3]
+candidate 2 1 0 (12, 23, 34, 45, 16, -56, -16, 1) (1, 2, 3)
+    shift [56, -34, 3] nonradial tangent dims 0 0 0 lines 0 endpoint ?
+candidate 1 2 0 (12, 23, 34, 45, -12, -23, -56, 1) (1, 2, 3)
+    shift [16, -45, 2] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+    shift [56, -34, 3] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+candidate 1 2 0 (12, 23, 34, 45, -12, -23, -16, 1) (1, 2, 3)
+    shift [16, -45, 2] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+    shift [56, -34, 3] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+candidate 1 1 0 (12, 23, 34, 45, -45, -56, -16, 1) (1, 2, 3)
+    shift [16, -23, 3] nonradial tangent dims 0 0 0 lines 0 endpoint ?
+    shift [56, -34, 3] nonradial tangent dims 0 0 0 lines 0 endpoint ?
+candidate 1 1 0 (12, 23, 34, 16, -12, -23, -45, 1) (1, 2, 3)
+    shift [56, -34, 3] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+    shift [45, -16, 2] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+candidate 1 1 0 (12, 23, 34, 16, -12, -45, -56, 1) (1, 2, 3)
+    shift [56, -34, 3] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+    shift [45, -16, 2] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+candidate 1 1 0 (12, 23, 34, 16, -34, -45, -56, 1) (1, 2, 3)
+    shift [45, -16, 2] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+candidate 1 1 0 (12, 23, 34, -12, -23, -45, -56, 1) (1, 2, 3)
+    shift [56, -34, 3] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+    shift [45, -16, 2] nonradial tangent dims 1 1 0 lines 0 endpoint ?
+candidate 1 1 0 (12, 23, 34, 45, 56, -12, -45, -56, 1) (1, 2)
+    shift [16, -23, 3] nonradial tangent dims 0 0 0 lines 0 endpoint ?
+candidate 2 1 0 (12, 23, 34, 45, 56, -12, -23, -16) (1, 2, 3)
+    shift [16, -45, 2] nonradial tangent dims 0 0 0 lines 0 endpoint ?
+candidate 2 1 0 (12, 23, 34, 45, 56, -12, -34, -16) (1, 2, 3)
+    shift [16, -45, 2] nonradial tangent dims 0 0 0 lines 0 endpoint ?
+    shift [16, -23, 3] nonradial tangent dims 1 1 1 lines 1 endpoint [-23, -45, -56, 1, 2, 3]
+candidate 2 1 0 (12, 23, 34, 45, 56, -12, -45, -16) (1, 2, 3)
+    shift [16, -23, 3] nonradial tangent dims 1 1 1 lines 1 endpoint [-23, -34, -56, 1, 2, 3]
+candidate 2 2 0 (12, 23, 34, 45, 56, -12, -56, -16) (1, 2, 3)
+    shift [16, -45, 2] nonradial tangent dims 1 1 1 lines 1 endpoint [-23, -34, -45, 1, 3]
+    shift [16, -23, 3] nonradial tangent dims 1 1 1 lines 1 endpoint [-23, -34, -45, 1, 2]
+2026-12-17 20:50:03 UTC

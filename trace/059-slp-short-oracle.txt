@@ -1,0 +1,14 @@
+2026-12-17 20:02:16 UTC
+nice -n 10 python3.12 -B work/slp/short_oracle.py
+rational oracle matches on all 72 pencils at 26 regular arguments each: 1872
+Traceback (most recent call last):
+  File "work/slp/short_oracle.py", line 43, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "work/slp/short_oracle.py", line 41, in main
+    verify(ang,sq,k)
+  File "work/slp/short_oracle.py", line 16, in verify
+    assert den*W
+           ~~~^~
+AssertionError
+2026-12-17 20:02:18 UTC

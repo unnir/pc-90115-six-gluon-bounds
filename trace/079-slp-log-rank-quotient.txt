@@ -1,0 +1,13 @@
+2026-12-17 20:21:31 UTC
+nice -n 10 tmp/py work/slp/ktr.py
+S (4200, 23) T (259, 25, 23) A (4200, 25)
+theta kernel [[0, 0, 0, 100, 0, 0, 1, 0, 100, 0, 0, 0, 100, 100, 0, 0, 0, 1, 0, 0, 100, 0, 1]]
+Traceback (most recent call last):
+  File "work/slp/ktr.py", line 62, in <module>
+    if __name__=="__main__":analysis()
+                            ^^^^^^^^^^
+  File "work/slp/ktr.py", line 38, in analysis
+    G=U[:,25:][:,idx]
+      ~~~~~~~~^^^^^^^
+IndexError: index 35 is out of bounds for axis 1 with size 23
+2026-12-17 20:21:35 UTC

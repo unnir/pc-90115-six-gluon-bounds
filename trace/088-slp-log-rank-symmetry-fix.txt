@@ -1,0 +1,15 @@
+2026-12-17 20:32:11 UTC
+sed -i '' 's/rr1.append((T\[x,y\]+T\[y,x\])%P)/rr1.append((T[x,y]+T[y,x]*(x!=y))%P)/' work/slp/qsolve3.py
+nice -n 10 tmp/py work/slp/qsolve3.py
+extra [ 8 19 22]
+new E (253, 33)
+rank 517 gap 44 sec 0.2
+quad (561, 44)
+L (17424, 1452)
+rank 1408 gap 44 sec 1.26
+cubic kernel (1452, 44)
+contraction 43
+contraction 44
+[91 42 23 49 98 29 83 57 31 89 57  2 71 91 93 55 44 37 44 94 35 74 44 92
+ 99 12 20  7 54 84 39 34 23]
+2026-12-17 20:32:13 UTC

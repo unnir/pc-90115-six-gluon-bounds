@@ -1,0 +1,41 @@
+2026-12-17 20:16:14 UTC
+for i in '4 80 325' '4 80 0 325' '4 0 0 0 0 155' '5 110 0 1830'; do nice -n 10 tmp/py work/slp/fasttest.py ${=i}; done
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+stack (6075, 4857) sec 2.7
+step 64 rank 64 cpu 2.00
+step 1088 rank 1088 cpu 2.43
+step 2112 rank 2112 cpu 2.71
+step 3136 rank 3136 cpu 2.89
+step 4160 rank 4160 cpu 2.98
+rank 4855 gap 2 sec 1.66
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+stack (6075, 4857) sec 2.6
+step 64 rank 64 cpu 1.98
+step 1088 rank 1088 cpu 2.40
+step 2112 rank 2112 cpu 2.70
+step 3136 rank 3136 cpu 2.87
+step 4160 rank 4160 cpu 2.96
+rank 4855 gap 2 sec 1.62
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+stack (5425, 4857) sec 1.5
+step 64 rank 64 cpu 1.31
+step 1088 rank 1088 cpu 1.71
+step 2112 rank 2112 cpu 1.95
+step 3136 rank 3136 cpu 2.10
+step 4160 rank 4160 cpu 2.17
+rank 4857 gap 0 sec 1.38
+upper 101 5 33649 22880 10769 Counter({'plucker': 20280, 'momentum': 2537, 'row': 63, 'triple': 0})
+stack (11640, 10769) sec 24.2
+step 64 rank 64 cpu 22.27
+step 1088 rank 1088 cpu 24.45
+step 2112 rank 2112 cpu 26.21
+step 3136 rank 3133 cpu 27.64
+step 4160 rank 4157 cpu 28.79
+step 5184 rank 5180 cpu 29.69
+step 6208 rank 6203 cpu 30.36
+step 7232 rank 7227 cpu 30.83
+step 8256 rank 8247 cpu 31.12
+step 9280 rank 9270 cpu 31.28
+step 10304 rank 10290 cpu 31.36
+rank 10701 gap 68 sec 11.43
+2026-12-17 20:17:08 UTC

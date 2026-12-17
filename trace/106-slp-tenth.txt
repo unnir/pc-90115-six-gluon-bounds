@@ -1,0 +1,12 @@
+2026-12-17 20:58:22 UTC
+ruff format --no-cache --line-length 100 release/submission/directions.py; time nice -n 10 python3.12 -IBS release/submission/directions.py
+1 file reformatted
+Generic full line   simple poles 18   cancellations 0
+Boundary after seven freezes   full-rank tests 455
+Degree patterns 13311   orbits 624
+  empty slice 584   misses boundary 15   isolated 7
+  pure slice 9   residual 9
+  relabelings 240   degree failures 120   residue failures 120
+PASS  mul_div >= 10 in the alternating tier.
+nice -n 10 python3.12 -IBS release/submission/directions.py  5.13s user 0.03s system 99% cpu 5.176 total
+2026-12-17 20:58:28 UTC

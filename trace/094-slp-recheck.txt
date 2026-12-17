@@ -1,0 +1,7 @@
+2026-12-17 20:43:10 UTC
+gh issue list --repo OpenRSI-Foundation/physics-commons --state all --search '"PC-90115"' --json number,title,state
+curl --fail --silent --show-error --location https://openrsi.foundation/openrsi-physics/data/commons_contributions.json -o inputs/slp/contributions_final.json && python3.12 -IBS -c 'import json; d=json.load(open("inputs/slp/contributions_final.json")); print([(n,s["problem"],s["result"],s["grade"]) for n,s in d["solutions"].items() if s["problem"]=="PC-90115"])'
+for no in 1108 1686 1710; do gh issue view "$no" --repo OpenRSI-Foundation/physics-commons --json body --jq .body | diff -u "inputs/slp/$no.md" - | head -10; done
+[{"number":1686,"state":"CLOSED","title":"[PC-90115] Solution: 41 multiplications or divisions for the alternating six-gluon amplitude"},{"number":1710,"state":"CLOSED","title":"[PC-90115] Solution: Six-gluon circuits at (41,64) and (89,126) combined, with paired-channel lower bounds"},{"number":1108,"state":"OPEN","title":"[New problem] Minimal-operation prime-independent Q-SLP evaluation of six-gluon tree-level NMHV scattering amplitudes"}]
+[Contribution excerpts omitted. See issues 1686 and 1710.]
+2026-12-17 20:43:14 UTC

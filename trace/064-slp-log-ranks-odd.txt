@@ -1,0 +1,6 @@
+2026-12-17 20:10:55 UTC
+nice -n 10 python3.12 -B work/slp/extodd.py
+upper 1009 3 1771 419 1352 Counter({'plucker': 400, 'momentum': 19})
+upper 1009 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+upper 1009 5 33649 22880 10769 Counter({'plucker': 20280, 'momentum': 2537, 'row': 63, 'triple': 0})
+2026-12-17 20:11:01 UTC

@@ -1,0 +1,10 @@
+2026-12-17 19:34:45 UTC
+python3.12 work/slp/frame.py 23 355 >tmp/slp/fr23; clang++ -O3 -march=native -std=c++17 work/slp/dirs.cpp -o tmp/slp/dirs23 && nice -n 10 tmp/slp/dirs23 < tmp/slp/fr23 >tmp/slp/bad23; wc -l tmp/slp/bad23; head -5 tmp/slp/bad23
+Assertion failed: (f.n<24), function operator*, file dirs.cpp, line 19.
+      24 tmp/slp/bad23
+0 0 0 0 0 1 8 8
+0 0 0 1 0 0 8 9
+0 0 0 1 0 1 8 8
+0 0 0 1 0 2 8 9
+0 0 0 1 0 3 8 9
+2026-12-17 19:34:48 UTC

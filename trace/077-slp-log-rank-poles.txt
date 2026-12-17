@@ -1,0 +1,23 @@
+2026-12-17 20:20:02 UTC
+nice -n 10 tmp/py work/slp/kernelodd.py 4 2 400 0; nice -n 10 tmp/py work/slp/kernelodd.py 3 2 110 0
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+stack (6000, 4857) sec 1.7
+rank 4832 gap 25 sec 1.0
+basis cost 0.4872089580167085
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+basis (4857, 25) pairs 325
+conditions 210
+linear (70, 25) quadratics (420, 325) time 0.03963100002147257
+linear rank 10 gap 15 sec 0.0
+quadratic rank 8 gap 317 sec 0.0
+upper 101 3 1771 419 1352 Counter({'plucker': 400, 'momentum': 19})
+stack (2200, 1352) sec 0.2
+rank 1351 gap 1 sec 0.05
+basis cost 0.00459975004196167
+upper 101 3 1771 419 1352 Counter({'plucker': 400, 'momentum': 19})
+basis (1352, 1) pairs 1
+conditions 210
+linear (70, 1) quadratics (420, 1) time 0.0069155829842202365
+linear rank 1 gap 0 sec 0.0
+quadratic rank 0 gap 1 sec 0.0
+2026-12-17 20:20:07 UTC

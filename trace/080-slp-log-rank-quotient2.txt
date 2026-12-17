@@ -1,0 +1,10 @@
+2026-12-17 20:22:02 UTC
+sed -i '' 's/def lc(A):return rr(A.T)/def lc(A):return rr(A)/' work/slp/ktr.py; nice -n 10 tmp/py work/slp/ktr.py
+S (4200, 23) T (259, 25, 23) A (4200, 25)
+theta kernel [[0, 0, 0, 100, 0, 0, 1, 0, 100, 0, 0, 0, 100, 100, 0, 0, 0, 1, 0, 0, 100, 0, 1]]
+extra [8, 19, 22]
+dimension resonant two forms (231, 23)
+quotient dimension (259, 51)
+constraint (51, 3, 23)
+quotient kernel sample Counter({3: 12, 2: 12, 11: 2})
+2026-12-17 20:22:03 UTC

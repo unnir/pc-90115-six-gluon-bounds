@@ -1,0 +1,15 @@
+2026-12-17 20:13:54 UTC
+for i in '3 0 90' '3 90 0' '3 0 0 90' '3 0 0 0 0 50';do nice -n 10 tmp/py work/slp/oddtest.py ${=i}; done
+upper 101 3 1771 419 1352 Counter({'plucker': 400, 'momentum': 19})
+stack (1800, 1352) sec 0.2
+rank 1352 gap 0 sec 1.29
+upper 101 3 1771 419 1352 Counter({'plucker': 400, 'momentum': 19})
+stack (1800, 1352) sec 0.2
+rank 1351 gap 1 sec 1.23
+upper 101 3 1771 419 1352 Counter({'plucker': 400, 'momentum': 19})
+stack (1800, 1352) sec 0.2
+rank 1352 gap 0 sec 1.25
+upper 101 3 1771 419 1352 Counter({'plucker': 400, 'momentum': 19})
+stack (1750, 1352) sec 0.1
+rank 1352 gap 0 sec 1.19
+2026-12-17 20:14:00 UTC

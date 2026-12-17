@@ -1,0 +1,43 @@
+2026-12-17 20:17:22 UTC
+for i in '4 3 65 300' '4 3 65 0 300' '5 110 390 1500' '5 110 390 0 1500'; do nice -n 10 tmp/py work/slp/kernelodd.py ${=i}; done
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+stack (5475, 4857) sec 2.1
+rank 4855 gap 2 sec 1.19
+basis cost 0.032035292009823024
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+basis (4857, 2) pairs 3
+conditions 210
+linear (105, 2) quadratics (630, 3) time 0.02128275000723079
+linear rank 2 gap 0 sec 0.0
+quadratic rank 0 gap 3 sec 0.0
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+stack (5475, 4857) sec 1.9
+rank 4855 gap 2 sec 1.4
+basis cost 0.050050833029672503
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+basis (4857, 2) pairs 3
+conditions 210
+linear (105, 2) quadratics (630, 3) time 0.0324014580110088
+linear rank 2 gap 0 sec 0.0
+quadratic rank 0 gap 3 sec 0.0
+upper 101 5 33649 22880 10769 Counter({'plucker': 20280, 'momentum': 2537, 'row': 63, 'triple': 0})
+stack (11340, 10769) sec 22.0
+rank 10696 gap 73 sec 10.81
+basis cost 7.597833250008989
+upper 101 5 33649 22880 10769 Counter({'plucker': 20280, 'momentum': 2537, 'row': 63, 'triple': 0})
+basis (10769, 73) pairs 2701
+conditions 35
+linear (2310, 73) quadratics (3850, 2701) time 8.499063750030473
+linear rank 58 gap 15 sec 0.0
+quadratic rank 0 gap 2701 sec 0.01
+upper 101 5 33649 22880 10769 Counter({'plucker': 20280, 'momentum': 2537, 'row': 63, 'triple': 0})
+stack (11340, 10769) sec 23.6
+rank 10701 gap 68 sec 7.87
+basis cost 6.720770666957833
+upper 101 5 33649 22880 10769 Counter({'plucker': 20280, 'momentum': 2537, 'row': 63, 'triple': 0})
+basis (10769, 68) pairs 2346
+conditions 35
+linear (2310, 68) quadratics (3850, 2346) time 8.00841800001217
+linear rank 53 gap 15 sec 0.0
+quadratic rank 0 gap 2346 sec 0.02
+2026-12-17 20:19:23 UTC

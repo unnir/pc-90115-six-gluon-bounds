@@ -1,0 +1,15 @@
+2026-12-17 21:10:31 UTC
+set -e
+python3.12 -IBS - <<'PY'
+from pathlib import Path
+src=Path('tmp/slp/second/expanded.py').read_text()
+src=src.replace(' ret=Counter()', ''' import json
+ oracle=json.load(open("tmp/slp/classify.json"))
+ ret=Counter()''').replace('    h=hilbert', '''    expected=oracle.pop(str(tuple(sorted(eq)))+' '+str(tuple(sorted(q))))
+    h=hilbert''').replace("        ret['empty']","        assert expected=='empty'\n        ret['empty']").replace("    ret[typ]+=1","    assert expected==typ,(eq,q,expected,typ)\n    ret[typ]+=1").replace(" print('prime'"," assert not oracle\n print('prime'")
+Path('tmp/slp/second/compare.py').write_text(src)
+PY
+nice -n 10 python3.12 -IBS tmp/slp/classify.py && nice -n 10 tmp/py tmp/slp/second/compare.py
+65519 13311 Counter({'empty': 12525, 'nox': 270, 'other': 204, 'iso': 168, 'pure': 144})
+prime 1000000007 frame seed 852 tested 13311 Counter({'empty': 12525, 'nox': 270, 'other': 204, 'iso': 168, 'pure': 144})
+2026-12-17 21:10:42 UTC

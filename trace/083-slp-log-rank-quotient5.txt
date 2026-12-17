@@ -1,0 +1,14 @@
+2026-12-17 20:23:34 UTC
+nice -n 10 tmp/py work/slp/qsolve3.py
+extra [ 8 19 22]
+new E (253, 33)
+rank 517 gap 44 sec 0.09
+quad (561, 44)
+L (17424, 1452)
+rank 1431 gap 21 sec 0.95
+cubic kernel (1452, 21)
+contraction 20
+contraction 21
+[91 42 23 49 98 29 83 57 31 89 57  2 71 91 93 55 44 37 44 94 35 74 44 92
+ 99 12 20  7 54 84 39 34 23]
+2026-12-17 20:23:36 UTC

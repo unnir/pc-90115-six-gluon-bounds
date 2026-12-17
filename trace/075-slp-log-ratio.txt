@@ -1,0 +1,18 @@
+2026-12-17 20:18:37 UTC
+for i in '30 4 65 300' '30 4 65 0 300' '300 5 390 1500';do nice -n 10 tmp/py work/slp/affinelog.py ${=i}; done
+time 0.24143841699697077
+(630, 46) (630, 2)
+rank 40 gap 6 sec 0.0
+rank 48 gap 0 sec 0.0
+additional 8 remaining -6
+time 0.3011564170010388
+(630, 46) (630, 2)
+rank 42 gap 4 sec 0.0
+rank 48 gap 0 sec 0.0
+additional 6 remaining -4
+time 9.483810417004861
+(2100, 1679) (2100, 73)
+rank 638 gap 1041 sec 0.07
+rank 1227 gap 525 sec 0.09
+additional 589 remaining -516
+2026-12-17 20:18:48 UTC

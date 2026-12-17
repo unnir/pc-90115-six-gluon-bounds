@@ -1,0 +1,19 @@
+2026-12-17 20:09:55 UTC
+nice -n 10 tmp/py work/slp/logtest.py 3 3 55; nice -n 10 tmp/py work/slp/logtest.py 4 3 130; nice -n 10 tmp/py work/slp/logtest.py 5 3 400
+upper 3 1771 419 1352 Counter({'plucker': 400, 'momentum': 19})
+point 3 3 50 rank 1351 gap 1 Counter({0: 480, 1: 480, 2: 391}) sec 8.2
+point 3 3 55 rank 1351 gap 1 Counter({0: 480, 1: 480, 2: 391}) sec 9.4
+upper 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+point 4 3 50 rank 4832 gap 25 Counter({0: 1680, 1: 1592, 2: 1560}) sec 25.2
+point 4 3 100 rank 4832 gap 25 Counter({0: 1680, 1: 1592, 2: 1560}) sec 40.1
+point 4 3 130 rank 4832 gap 25 Counter({0: 1680, 1: 1592, 2: 1560}) sec 42.3
+upper 5 33649 22880 10769 Counter({'plucker': 20280, 'momentum': 2537, 'row': 63, 'triple': 0})
+point 5 3 50 rank 2400 gap 8369 Counter({0: 816, 1: 816, 2: 768}) sec 1.2
+point 5 3 100 rank 4800 gap 5969 Counter({0: 1632, 1: 1584, 2: 1584}) sec 3.3
+point 5 3 150 rank 7200 gap 3569 Counter({0: 2400, 1: 2400, 2: 2400}) sec 8.2
+point 5 3 200 rank 9600 gap 1169 Counter({0: 3216, 1: 3216, 2: 3168}) sec 12.4
+point 5 3 250 rank 10257 gap 512 Counter({0: 3441, 1: 3408, 2: 3408}) sec 17.7
+point 5 3 300 rank 10257 gap 512 Counter({0: 3441, 1: 3408, 2: 3408}) sec 22.6
+point 5 3 350 rank 10257 gap 512 Counter({0: 3441, 1: 3408, 2: 3408}) sec 27.6
+point 5 3 400 rank 10257 gap 512 Counter({0: 3441, 1: 3408, 2: 3408}) sec 32.8
+2026-12-17 20:11:25 UTC

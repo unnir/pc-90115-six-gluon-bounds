@@ -1,0 +1,7 @@
+2026-12-17 20:22:27 UTC
+nice -n 10 tmp/py work/slp/qsolve.py
+skew ranks Counter({2: 15, 10: 4, 6: 2, 8: 1, 12: 1})
+quadrics nullity (276, 32)
+support [1, 1, 1, 6, 1, 1, 6, 1, 6, 6, 1, 1, 1, 6, 1, 4, 1, 1, 1, 9, 1, 5, 7, 25, 1, 11, 16, 3, 3, 9, 8, 4]
+exceptions Counter({2: 9999, 3: 303, 11: 1}) [(1, 0, 0)]
+2026-12-17 20:22:30 UTC

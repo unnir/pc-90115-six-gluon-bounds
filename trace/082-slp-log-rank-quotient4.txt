@@ -1,0 +1,11 @@
+2026-12-17 20:22:56 UTC
+nice -n 10 tmp/py work/slp/qsolve2.py
+special subspace (23, 23)
+last row [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]
+compressed (259, 23, 11) generate rank 161
+base rank 10
+cubic kernel (736, 20)
+contraction 19
+contraction 20
+[77  9 27 65 96 38 74 71 23 99 91 42 23 49 98 29 83 57 31 89 57  2 71]
+2026-12-17 20:22:59 UTC

@@ -1,0 +1,38 @@
+2026-12-17 20:43:21 UTC
+set -e
+cd inputs/slp/task
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+{
+echo 'PC-90115 comparison circuits only'
+echo 'Checker and challenger from radiatus-generis/six-gluon-amplitude-slp at d9de6e4b5b86f9752d3da2d39a85850bb1c0368d'
+echo 'python3.12 -B -m src.check challenger_submission.json'
+python3.12 -B -m src.check challenger_submission.json
+echo
+echo 'Issue #1686, QingyunQian/OpenProblemHunter at afd2682799fd63c5a4dfd780b62f82598a8dcd84'
+echo 'python3.12 -B -m src.check ../qian/submission.json'
+python3.12 -B -m src.check ../qian/submission.json
+echo
+echo 'Issue #1710, DelicateNorman/pc-90115 at 96d07aa199a6c6703904e7408baf28463b480fbf'
+echo 'python3.12 -B -m src.check ../zhang/submission/submission.json'
+python3.12 -B -m src.check ../zhang/submission/submission.json
+} > ../../../release/audit/upper_bounds.txt
+cat ../../../release/audit/upper_bounds.txt
+PC-90115 comparison circuits only
+Checker and challenger from radiatus-generis/six-gluon-amplitude-slp at d9de6e4b5b86f9752d3da2d39a85850bb1c0368d
+python3.12 -B -m src.check challenger_submission.json
+PASS (six-gluon-amplitude-slp-v1) - total_mul_div=90, total_add_sub=25
+  tier1_nmhv_135: mul_div=42, add_sub=11, depth=11, nodes=74, points=320, q_points=8
+  tier2_nmhv_123_124: mul_div=48, add_sub=14, depth=11, nodes=83, points=320, q_points=8
+
+Issue #1686, QingyunQian/OpenProblemHunter at afd2682799fd63c5a4dfd780b62f82598a8dcd84
+python3.12 -B -m src.check ../qian/submission.json
+PASS (six-gluon-amplitude-slp-v1) - total_mul_div=89, total_add_sub=38
+  tier1_nmhv_135: mul_div=41, add_sub=24, depth=12, nodes=95, points=320, q_points=8
+  tier2_nmhv_123_124: mul_div=48, add_sub=14, depth=11, nodes=83, points=320, q_points=8
+
+Issue #1710, DelicateNorman/pc-90115 at 96d07aa199a6c6703904e7408baf28463b480fbf
+python3.12 -B -m src.check ../zhang/submission/submission.json
+PASS (six-gluon-amplitude-slp-v1) - total_mul_div=89, total_add_sub=37
+  tier1_nmhv_135: mul_div=41, add_sub=23, depth=12, nodes=94, points=320, q_points=8
+  tier2_nmhv_123_124: mul_div=48, add_sub=14, depth=11, nodes=83, points=320, q_points=8
+2026-12-17 20:43:22 UTC

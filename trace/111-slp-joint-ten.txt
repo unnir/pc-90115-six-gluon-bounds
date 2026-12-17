@@ -1,0 +1,33 @@
+2026-12-17 21:00:49 UTC
+python3.12 -IBS - <<'PY'
+from pathlib import Path
+p=Path('release/submission/directions.py')
+t=p.read_text()
+t=t.replace('for the alternating tier.', 'for both tiers.')
+t=t.replace('def main():',Path('tmp/slp/joint_insert.py').read_text()+'\n\ndef main():')
+t=t.replace('    full_witness()','    full_witness()\n    joint_test()')
+t=t.replace('        u, _, _, s, _, _ = raw(*at(FULL, t))','''        a,b=at(FULL,t)
+        u,v,j,s,core,_ = raw(a,b)
+        eh = (prod(a[e] if e>0 else b[-e] for e in SPLIT if abs(e)>3)*
+              prod(sum(a[e]*b[e] for e in edges) for edges in TRIPLES[1:]))
+        if core%P==0:
+            check(j%P!=0, "missing joint pole")
+        if eh%P==0:
+            check(v%P!=0, "missing split pole")''')
+p.write_text(t)
+PY
+ruff format --no-cache --line-length 100 release/submission/directions.py
+nice -n 10 python3.12 -IBS release/submission/directions.py
+1 file reformatted
+Generic full line   simple poles 18   cancellations 0
+Joint boundary after six freezes   full-rank tests 286
+Joint degree patterns 43   fourth-power nullities [(0, 10), (1, 26), (2, 7)]
+  remaining nullity after cubic constraints 0
+PASS  mul_div >= 10 in the joint tier.
+Boundary after seven freezes   full-rank tests 455
+Degree patterns 13311   orbits 624
+  empty slice 584   misses boundary 15   isolated 7
+  pure slice 9   residual 9
+  relabelings 240   degree failures 120   residue failures 120
+PASS  mul_div >= 10 in the alternating tier.
+2026-12-17 21:00:54 UTC

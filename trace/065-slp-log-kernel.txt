@@ -1,0 +1,6 @@
+2026-12-17 20:11:08 UTC
+nice -n 10 tmp/py work/slp/kerlog.py 3 3 13
+upper 3 1771 419 1352 Counter({'plucker': 400, 'momentum': 19})
+point 3 3 13 rank 1351 gap 1 Counter({0: 480, 1: 480, 2: 391}) sec 0.2
+ker 0 101 [35, 34, 34] [(0, 1, 2), (0, 1, 9), (0, 1, 12), (0, 2, 9)]
+2026-12-17 20:11:08 UTC

@@ -1,0 +1,23 @@
+2026-12-17 19:50:20 UTC
+python3.12 -B work/slp/poles.py 1 11 19 42
+seed 1 prime 1000000007
+side 0 dependent 0 []
+Counter({'tested': 3780})
+side 1 dependent 0 []
+Counter({'tested': 3780})
+seed 11 prime 1000000007
+side 0 dependent 0 []
+Counter({'tested': 3780})
+side 1 dependent 0 []
+Counter({'tested': 3780})
+seed 19 prime 1000000007
+side 0 dependent 0 []
+Counter({'tested': 3780})
+side 1 dependent 0 []
+Counter({'tested': 3780})
+seed 42 prime 1000000007
+side 0 dependent 0 []
+Counter({'tested': 3780})
+side 1 dependent 0 []
+Counter({'tested': 3780})
+2026-12-17 19:50:21 UTC

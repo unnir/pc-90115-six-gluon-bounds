@@ -1,0 +1,15 @@
+2026-12-17 21:02:27 UTC
+sed -i '' -e 's/at 0,...,16/at 0,...,20/' -e 's/range(17)/range(21)/g' -e 's/at most 16 and 10/at most 20 and 10/' release/submission/directions.py
+nice -n 10 python3.12 -IBS release/submission/directions.py
+Generic full line   simple poles 18   cancellations 0
+Joint boundary after six freezes   full-rank tests 286
+Joint degree patterns 43   fourth-power nullities [(0, 10), (1, 26), (2, 7)]
+  remaining nullity after cubic constraints 0
+PASS  mul_div >= 10 in the joint tier.
+Boundary after seven freezes   full-rank tests 455
+Degree patterns 13311   orbits 624
+  empty slice 584   misses boundary 15   isolated 7
+  pure slice 9   residual 9
+  relabelings 240   degree failures 120   residue failures 120
+PASS  mul_div >= 10 in the alternating tier.
+2026-12-17 21:02:33 UTC

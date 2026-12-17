@@ -1,0 +1,15 @@
+2026-12-17 20:12:18 UTC
+for i in '3 15 10 10 0 5' '4 45 12 12 0 5' '4 0 0 0 0 30'; do nice -n 10 tmp/py work/slp/zeros.py ${=i}; done
+upper 3 1771 419 1352 Counter({'plucker': 400, 'momentum': 19})
+point 3 0 15 rank 1351 gap 1 Counter({0: 1351}) sec 0.3
+point 3 1 10 rank 1351 gap 1 Counter({0: 1351, 1: 0}) sec 0.6
+point 3 2 10 rank 1351 gap 1 Counter({0: 1351, 1: 0, 2: 0}) sec 0.9
+point 3 4 1 rank 1352 gap 0 Counter({0: 1351, 4: 1, 1: 0, 2: 0}) sec 1.0
+upper 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+point 4 0 45 rank 4832 gap 25 Counter({0: 4832}) sec 2.5
+point 4 1 12 rank 4834 gap 23 Counter({0: 4832, 1: 2}) sec 3.6
+point 4 2 12 rank 4834 gap 23 Counter({0: 4832, 1: 2, 2: 0}) sec 4.7
+point 4 4 1 rank 4857 gap 0 Counter({0: 4832, 4: 23, 1: 2, 2: 0}) sec 5.0
+upper 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+point 4 4 18 rank 4857 gap 0 Counter({4: 4857}) sec 2.3
+2026-12-17 20:12:27 UTC

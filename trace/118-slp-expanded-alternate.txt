@@ -1,0 +1,8 @@
+2026-12-17 21:09:51 UTC
+mkdir -p tmp/slp/second
+cp tmp/slp/big/{frame,dim14,curves,cand,line_degree,slice,expanded}.py tmp/slp/second/
+sed -i '' -e 's/P=65519/P=1000000007/g' -e 's/^seed=7/seed=852/g' tmp/slp/second/dim14.py
+sed -i '' 's/Random(2222)/Random(90325)/g' tmp/slp/second/curves.py
+nice -n 10 tmp/py tmp/slp/second/expanded.py
+prime 1000000007 frame seed 852 tested 13311 Counter({'empty': 12525, 'nox': 270, 'other': 204, 'iso': 168, 'pure': 144})
+2026-12-17 21:09:57 UTC

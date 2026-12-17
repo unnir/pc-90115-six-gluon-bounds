@@ -1,0 +1,6 @@
+2026-12-17 20:34:08 UTC
+ruff format --no-cache --line-length 100 release/audit/tangents.py
+clang++ -O3 -std=c++17 release/audit/tangents.cpp -o tmp/slp/check/tangents && nice -n 10 tmp/slp/check/tangents | nice -n 10 python3.12 -IBS release/audit/tangents.py
+1 file reformatted
+PASS  All 1530 tangent matrices match interpolation (216200 field entries).
+2026-12-17 20:34:18 UTC

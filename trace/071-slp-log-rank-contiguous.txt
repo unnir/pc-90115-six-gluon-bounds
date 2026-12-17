@@ -1,0 +1,36 @@
+2026-12-17 20:15:58 UTC
+sed -i '' -e '/^def rank(X/a\
+    X=np.ascontiguousarray(X)
+' work/slp/fasttest.py
+for i in '4 0 345' '4 0 0 345' '5 0 1850';do nice -n 10 tmp/py work/slp/fasttest.py ${=i}; done
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+stack (5175, 4857) sec 2.1
+step 64 rank 64 cpu 1.81
+step 1088 rank 1088 cpu 2.18
+step 2112 rank 2112 cpu 2.44
+step 3136 rank 3136 cpu 2.57
+step 4160 rank 4160 cpu 2.62
+rank 4855 gap 2 sec 1.25
+upper 101 4 8855 3998 4857 Counter({'plucker': 3652, 'momentum': 342, 'row': 4})
+stack (5175, 4857) sec 2.0
+step 64 rank 64 cpu 1.76
+step 1088 rank 1088 cpu 2.09
+step 2112 rank 2112 cpu 2.33
+step 3136 rank 3136 cpu 2.46
+step 4160 rank 4160 cpu 2.52
+rank 4855 gap 2 sec 1.15
+upper 101 5 33649 22880 10769 Counter({'plucker': 20280, 'momentum': 2537, 'row': 63, 'triple': 0})
+stack (11100, 10769) sec 25.0
+step 64 rank 64 cpu 20.60
+step 1088 rank 1088 cpu 21.98
+step 2112 rank 2112 cpu 23.11
+step 3136 rank 3136 cpu 24.02
+step 4160 rank 4160 cpu 24.75
+step 5184 rank 5182 cpu 25.30
+step 6208 rank 6205 cpu 25.71
+step 7232 rank 7229 cpu 26.07
+step 8256 rank 8251 cpu 26.31
+step 9280 rank 9275 cpu 26.45
+step 10304 rank 10292 cpu 26.51
+rank 10696 gap 73 sec 9.99
+2026-12-17 20:16:46 UTC

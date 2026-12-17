@@ -1,0 +1,20 @@
+2026-12-17 21:03:52 UTC
+python3.12 -IBS - <<'PY'
+import sys
+sys.path.insert(0,"release/submission")
+import directions as dr
+from pathlib import Path
+src=Path("release/submission/directions.py").read_text().replace("range(21)","range(17)")
+old={"__file__":"release/submission/directions.py","__name__":"old"}
+exec(src,old)
+dirs=set()
+for eq,flat in dr.joint_patterns():
+    b,p=dr.fourth_powers([dr.LINEAR[i] for i in eq],flat)
+    if p:
+        for n in (1,2,3):
+            for v in dr.multisets(len(b),n):
+                dirs.add(tuple(sum(b[j][l] for j in v)%dr.P for l in range(14)))
+print(len(dirs),"directions,", sum(old["cubic"](d)!=dr.cubic(d)for d in dirs),"differences between 17 and 21 samples")
+PY
+942 directions, 0 differences between 17 and 21 samples
+2026-12-17 21:03:53 UTC

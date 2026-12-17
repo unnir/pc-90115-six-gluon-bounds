@@ -1,0 +1,8 @@
+2026-12-17 19:21:35 UTC
+clang++ -O3 -march=native -std=c++17 work/slp/flip.cpp -o tmp/slp/flip && nice -n 10 tmp/slp/flip tmp/slp/seed2 16 4000 30000 581412 > tmp/slp/out2; wc -l tmp/slp/out2
+read 6400
+iter 10000 hits 0 time 3.23336
+iter 20000 hits 0 time 6.0233
+iter 30000 hits 0 time 8.80173
+       0 tmp/slp/out2
+2026-12-17 19:21:54 UTC

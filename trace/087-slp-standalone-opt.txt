@@ -1,0 +1,21 @@
+2026-12-17 20:31:15 UTC
+clang++ -O3 -march=native -Wall -Wextra -pedantic -std=c++17 release/submission/additions.cpp -o tmp/slp/check/optimized && time nice -n 10 tmp/slp/check/optimized
+degree 4   columns 8855   relation rank 3998   retained 4857
+Zero test for 135
+  restrictions on 400 samples   rank 4855   kernel 2
+  102 projective vectors   maximum annihilator dimension 3
+Zero test for 124
+  restrictions on 400 samples   rank 4855   kernel 2
+  102 projective vectors   maximum annihilator dimension 2
+Common pole test
+degree 3   columns 1771   relation rank 419   retained 1352
+  restrictions on 110 samples   rank 1351   kernel 1
+  restrictions on 400 samples   rank 4832   kernel 25
+  map G   rank 22   alternating image 208   quotient 51
+  10303 projective classes   nullities 2,3,11   counts 9999,303,1
+  extended alternating map   columns 253   kernel 33
+  restricted quadrics   rank 517   symmetric kernel 44
+  cubic symmetry   rank 1408   symmetric cubes 44
+FAIL  cubic kernel
+nice -n 10 tmp/slp/check/optimized  27.56s user 0.42s system 63% cpu 44.396 total
+2026-12-17 20:32:03 UTC

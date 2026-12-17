@@ -1,0 +1,44 @@
+2026-12-17 19:16:46 UTC
+python3.12 tmp/getslp.py; wc -l inputs/slp/{task/src/*.py,zhang/proof.md,qian/README.md}
+inputs/slp/task/.gitignore 756298ef093ca25fcf4a50be3c56209d9182d3e3
+inputs/slp/task/LICENSE 78c3eee71c8b31782cf9fb3206d8c0492c004a0b
+inputs/slp/task/README.md b93edd4c8c1eb66761b8e249a58fa3b38e17afe3
+inputs/slp/task/SHA256SUMS 11e312e3cb4dd64f570d8b544e01bc42d4cd25dc
+inputs/slp/task/baselines_submission.json 113a61e5963d0de19f933c39a51cd52281ff4527
+inputs/slp/task/challenger_submission.json eea3935f3cb2b6b1397469fd7ec621b9382744a1
+inputs/slp/task/instances.json a3f09064a80a2094fc536eef6aa24e52eae3fb65
+inputs/slp/task/scripts/build_baselines.py 36c1ee7d2aed46b7c02dc9487bc2440be6b7da5f
+inputs/slp/task/scripts/optimize_slp.py 6caac475fd02eae5c9a1a791bc057d6de382715d
+inputs/slp/task/src/__init__.py c44d67374ce2478f23b8b25edff52a6ffb433c1e
+inputs/slp/task/src/check.py e34948490d9477286f1996c7a4eda1156f560327
+inputs/slp/task/src/kinematics.py eb1e269af3709130d694ff949ae4fd4425b2e4ee
+inputs/slp/task/src/oracle.py 4fec3b2d277da1bc9314acda18297396cac74504
+inputs/slp/task/src/slp.py 481823dc77fbba1f0722cb52cf91bbefcb5dae3e
+inputs/slp/task/tests/test_slp.py e755675ba70c38fda9d059a574ac89170efc585e
+inputs/slp/zhang/LICENSE 78c3eee71c8b31782cf9fb3206d8c0492c004a0b
+inputs/slp/zhang/README.md 726282d3314fcaa8248f03ad7434458b9b6aceb9
+inputs/slp/zhang/check_output.txt 198661be5b004581a4273c791e79c4139f6a3a91
+inputs/slp/zhang/checks.txt f3a1968d67afd238259e741617c7f12afdb7beef
+inputs/slp/zhang/controls.py daf429786b25d42e7ec00b7e9f60d58b25f31ae0
+inputs/slp/zhang/cycles.py b66a1b09093f9fa6ce5de1ee56a7be3da2e5be80
+inputs/slp/zhang/expanded.txt e0a5f7c79dfef5c30ad7ef345129e9c335ca83d3
+inputs/slp/zhang/generate.py e7d4a0bacf620aa885f09119829a393a8e7065e5
+inputs/slp/zhang/identity.py 1b40c87953c950487bf1a87725d27ebcfa0f7d8b
+inputs/slp/zhang/log.md ce146be8e0d35f7a855a37ec957d378b73234e59
+inputs/slp/zhang/proof.md 9f0e039d3793fc5c16b743c18df96e8b5abbfbc5
+inputs/slp/zhang/submission/submission.json f9fe73f4d89ccaaafb8143767fd83415572ae562
+inputs/slp/zhang/support.py 2241db79f2b4ce0599f5397c12965b42b1ff32f0
+inputs/slp/qian/README.md 52b22d92e7076e86177745d5d999d18ea09861c4
+inputs/slp/qian/verify_all.py d3b4324c83a82ccaf78c3a2055029b701661adc5
+inputs/slp/qian/submission.json a8048b1604dcfd1151147fd3daeca98bb990057e
+inputs/slp/qian/log.md f570f33e6a189c4aae0a6d70e723acc0a403fb7f
+inputs/slp/qian/verification_output.txt d59d56c5c2783cedc9cf83ab8e41f7f78afbf8d0
+       1 inputs/slp/task/src/__init__.py
+     267 inputs/slp/task/src/check.py
+     293 inputs/slp/task/src/kinematics.py
+     430 inputs/slp/task/src/oracle.py
+     215 inputs/slp/task/src/slp.py
+     137 inputs/slp/zhang/proof.md
+      94 inputs/slp/qian/README.md
+    1437 total
+2026-12-17 19:16:48 UTC

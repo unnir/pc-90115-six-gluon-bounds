@@ -1,0 +1,970 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={Numaro.tech},pdftitle={Lower bounds for six-gluon NMHV straight-line programs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\mathrm d\!\log}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ext}[1]{\textstyle\bigwedge^{#1}}
+\newcommand{\slp}{straight-line program}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{\vspace{-9mm}Lower bounds for six-gluon NMHV\\straight-line programs}
+\author{Numaro.tech}
+\date{17 December 2026}
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove lower bounds in the unrestricted model for the two disjoint tiers of Physics
+Commons problem PC-90115. Each tier requires at least ten multiplications
+or divisions and at least six additions or subtractions. The first bound
+allows arbitrary affine combinations for free. It uses linear families of
+momentum-conserving inputs and a residue obstruction on physical lines
+with seven simple poles. The second bound allows
+unlimited multiplication and division. It uses logarithmic differentials
+on a seven-parameter chart and separates the contribution of the last
+addition. Exact, independently reproducible finite calculations accompany
+both proofs. The minimum costs remain open.
+\end{abstract}
+
+\section{Result and scope}
+
+For a six-gluon tree amplitude write $f_I$ for the next-to-maximally
+helicity violating (NMHV) sector with negative legs $I$. Belenky's benchmark \cite{problem,benchmark} takes the
+thirty spinor brackets as inputs. Let $m$ count the charged products and
+quotients, $a$ the binary sums and differences, and $b=m+a$ the total.
+The comparison is lexicographic in $(m,b)$. The first tier returns
+$f_{135}$. The second returns $f_{123}$ and $f_{124}$ together. Costs add
+across the two separate programs.
+
+\begin{theorem}\label{thm:main}
+For every generically correct rational \slp{} in either tier,
+$m\geq10$ and $a\geq6$. In particular each tier needs at least 16 total
+operations. The disjoint combined cost satisfies
+$m\geq20$ and $b\geq32$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Task & Lower bound $(m,b)$ & Upper bound $(m,b)$ & Upper source\\
+\midrule
+Alternating $135$ & $(10,16)$ & $(41,64)$ & \cite{zhang}\\
+Joint $123,124$ & $(10,16)$ & $(48,62)$ & \cite{benchmark}\\
+Disjoint sum & $(20,32)$ & $(89,126)$ & \cite{zhang}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Correctness means equality in the rational function field of generic
+massless, momentum-conserving spinors. The theorem concerns the
+lower-bound alternative in the question \cite{problem}. It does not give a new
+upper bound or certify programs solely from finitely many oracle samples.
+Qian \cite{qian} and Zhang and Cui \cite{zhang} improved the alternating
+construction. The latter also proved bounds for a prescribed channel
+synthesis model. Our inequalities concern the complete amplitude and
+allow intermediate cancellations, divisions and arbitrary sharing within
+a tier.
+
+The allowed instructions are \file{input}, \file{const}, \file{neg},
+\file{add}, \file{sub}, \file{mul} and \file{div}. Inputs, negations and
+integer literals of absolute value at most $10^6$ are free. The only
+free products have a literal $0$ or $\pm1$ operand, and the only free
+divisions have literal divisor $\pm1$. A charged gate can feed multiple
+later instructions. We bound each kind of arithmetic in a relaxation
+that permits unlimited use of the other kind.
+
+\section{Formulas and conventions}\label{sec:formula}
+
+Take $2\times6$ matrices $\lambda,\widetilde\lambda$ with
+$\lambda\widetilde\lambda^{\mathsf T}=0$. Write
+$a_{ij}=\langle ij\rangle$ and $b_{ij}=[ij]$ for their ordered minors.
+The input labels have $i<j$. We extend both arrays antisymmetrically.
+Set $d_{ij}=a_{ij}b_{ij}$ and $T_{ijk}=d_{ij}+d_{ik}+d_{jk}=-s_{ijk}$.
+Use the following polynomials.
+\begin{align*}
+ A&=T_{123},& B&=T_{345},& C&=T_{156},\\
+ W&=a_{12}b_{56},& D&=A a_{23}b_{45},\\[-2pt]
+ E&=B a_{34}a_{45}b_{16}b_{12},&
+ H&=C a_{16}a_{56}b_{23}b_{34}.
+\end{align*}
+\begin{align*}
+ X&=a_{12}b_{24}+a_{13}b_{34},&
+ Y&=a_{13}b_{16}+a_{23}b_{26},\\
+ K&=a_{15}b_{12}+a_{56}b_{26},&
+ M&=a_{14}b_{16}+a_{24}b_{26},\\
+ L&=a_{15}b_{35}+a_{16}b_{36}.
+\end{align*}
+Put $P_0=WDEH$, $P_1=EH$, $S=XYK$ and $Q=DEHS$. The three numerators
+used below are
+\begin{align*}
+ U&=(a_{13}b_{46})^4 EHK+(a_{35}b_{26})^4 WDHX
+                  +(a_{15}b_{24})^4 WDEY,\\
+ V&=(X^3 E+Y^3 H)DXY,\\
+ J&=M^4 DHX+ W^3 EHK+ L^4 DEY.
+\end{align*}
+The exact reference expressions \cite{oracle} become
+\begin{equation}\label{eq:amplitudes}
+ f_{135}=\frac{U}{WQ},\qquad f_{123}=\frac{V}{Q},\qquad
+ f_{124}=\frac{J}{Q}.
+\end{equation}
+For clarity, contraction of momentum conservation gives
+$\sum_t a_{it}b_{tj}=0$. It changes the sign when the summation set is
+replaced by its complement. In the reference notation the sandwiches
+with labels $(1,23,4)$, $(3,12,6)$, $(3,45,6)$ and $(5,34,2)$ are
+$X,-Y,Y,K$, respectively. The other two fourth powers use $-M$ and
+$-L$. Also $T_{234}=T_{156}$ by taking the determinant of opposite
+partial momentum matrices. Substituting these identities, including
+$a_{61}=-a_{16}$ and $b_{61}=-b_{16}$, gives \eqref{eq:amplitudes}.
+
+Both the denominator argument and the differential argument below
+allow arbitrary rational constants. Free negation and the benchmark's
+free operations with literal $0$ or $\pm1$ are included. Every divisor
+must be nonzero at a generic point.
+
+\section{Physical lines and program denominators}\label{sec:mult}
+
+Allow every affine operation between the $m$ charged gates for free.
+A gate in Sections~\ref{sec:mult}--\ref{sec:alternate} means a product
+or quotient. We will choose a line of physical inputs on which many
+initial gates are affine. The degrees left to the other gates will give
+the obstruction. We work at a generic base point in characteristic zero
+and allow directions over an algebraic closure.
+
+\subsection{A projective family of directions}
+
+Let $F$ be a generic invertible $6\times6$ matrix. Use the first two
+rows of $F$ as $\lambda$ and the last two rows of $F^{-\mathsf T}$ as
+$\widetilde\lambda$. This parametrization is dominant. Given generic
+spinors, complete the angular rows to a basis of the annihilator of the
+square rows, then append two vectors dual to the square rows.
+
+In these two bases write the spinors on a line with parameter $t$ as
+\begin{equation}\label{eq:pencils}
+ \lambda(t)=[I+tR,\ tU_0,\ tC_0]F,\qquad
+ \widetilde\lambda(t)=[-tC_0^{\mathsf T},\ tV_0,\ I+tT]F^{-\mathsf T}.
+\end{equation}
+All blocks are $2\times2$. Put $\alpha=\operatorname{tr}R$ and
+$\beta=\operatorname{tr}T$. Use the fourteen homogeneous direction
+coordinates $(\alpha,\beta,U_0,V_0,C_0)$, listing each block by rows.
+Define $\mathcal X\subset\mathbf P^{13}$ by
+\begin{equation}\label{eq:directions}
+ \rk[U_0,\ C_0]\le 1,\qquad
+ \rk[V_0,\ C_0^{\mathsf T}]\le 1,\qquad
+ (\beta-\alpha)C_0+U_0V_0^{\mathsf T}=0 .
+\end{equation}
+Write $\mathcal X_0$ for its part with $C_0=0$.
+
+\begin{lemma}
+Every direction in $\mathcal X$ gives physical affine bracket pencils,
+whose slopes are linear in the fourteen coordinates. The variety
+$\mathcal X$ is irreducible of dimension seven and $\dim\mathcal X_0=6$.
+\end{lemma}
+\begin{proof}
+Choose nonzero columns $u,v$ and write
+\[
+ U_0=u w^{\mathsf T},\quad V_0=v z^{\mathsf T},\quad
+ C_0=c u v^{\mathsf T},\qquad
+ (\beta-\alpha)c+w^{\mathsf T}z=0 .
+\]
+This covers \eqref{eq:directions}, allowing arbitrary column directions
+for vanishing blocks. Choose the columns of $R$ along $u$ with trace
+$\alpha$, and those of $T$ along $v$ with trace $\beta$. Both spinor
+variations have rank at most one. The quadratic term of momentum
+conservation vanishes by \eqref{eq:directions} and the linear one
+vanishes by construction. The minors have no quadratic term. Changing
+one row at a time gives their linear term, in which $R,T$ enter only
+through their traces. Conversely the slopes in the two chosen bases
+recover all fourteen coordinates, so a nonzero direction moves a bracket.
+
+With $[u],[v]\in\mathbf P^1$ fixed and representatives chosen locally,
+the seven coordinates $\alpha,\beta,w,z,c$ satisfy one irreducible
+quadratic equation. Irreducibility follows from rank greater than two.
+The total parameter space is irreducible by these charts, which overlap
+on dense open sets. Projectivizing gives dimension $2+7-1-1=7$.
+For $c=0$ the quadric $w^{\mathsf T}z=0$ is again irreducible and the
+dimension is six. On the dense sets where $U_0,V_0$ are both nonzero,
+their column directions are unique, giving the same dimensions for the
+images.
+\end{proof}
+
+\subsection{Freezing a prefix}
+
+Start the common polynomial denominator of all wires at one. With
+denominator $Z$ and operands $P/Z,Q'/Z$, use $Z^2$ for a product and
+$ZQ'$ for a quotient. Rescale earlier numerators accordingly. All
+denominators are nonzero at the base point because the program is
+generically defined.
+
+\begin{lemma}\label{lem:freeze}
+There are nested projective linear subspaces $\Pi_j$ of codimension at
+most $j$ such that on each direction of $\Pi_j\cap\mathcal X$ the first
+$j$ gates have affine outputs and a constant common denominator.
+After another $k$ gates the common denominator has degree at most
+$2^k-1$ and the numerators have degree at most $2^k$.
+\end{lemma}
+
+\begin{proof}
+At a product, set the slope of one factor to zero. At a quotient,
+set the divisor's slope to zero. The processed wires are affine in
+$t$ and their slopes remain linear in the direction on the current
+subspace. Thus each additional restriction uses at most one homogeneous
+linear equation. For the remaining gates, the displayed denominator
+construction takes bounds $(d,d-1)$ for numerator and denominator degrees
+to $(2d,2d-1)$ or smaller.
+\end{proof}
+
+\subsection{Poles that persist under restriction}
+
+In addition to $P_0=WDEH$ and $P_1=EH$, set $P_2=DEH$.
+Their respective lists of factors are
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Product & Angular labels & Square labels & Channels\\
+\midrule
+$P_0$ & $12,23,34,45,56,16$ & $12,23,34,45,56,16$ & $A,B,C$\\
+$P_1$ & $34,45,56,16$ & $16,12,23,34$ & $B,C$\\
+$P_2$ & $34,45,56,16,23$ & $16,12,23,34,45$ & $A,B,C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:poles}
+On \emph{every} direction in $\mathcal X$, the constructed denominator
+for wires computing $f_{135}$ is divisible by $P_0(t)$. For $f_{123}$
+it is divisible by $P_1(t)$, and for $r f_{123}+s f_{124}$ with
+$r,s\in\Q$ and $s\ne0$ it is divisible by $P_2(t)$.
+\end{lemma}
+\begin{proof}
+First take a generic direction. The eighteen roots of $P_0$ are simple
+and distinct. At all of them $US\ne0$. At the roots of $P_1$ we also
+have $V\ne0$ and at those of $P_2$ we have $J\ne0$. These are
+nonvanishing tests on leading coefficients, discriminants and
+resultants. The finite example in Section~\ref{sec:methods} witnesses
+them directly by splitting the factors and evaluating at all roots.
+
+A fixed combination with $s\ne0$ also has nonvanishing numerator
+$rV+sJ$ at every generic root of $P_2$. Scale column 3 of $F$ by
+an independent scalar $h$. This scales the corresponding dual column
+by $h^{-1}$ and leaves the pole roots unchanged. The two numerators
+become $h^3 V$ and $h^{-1}J$. Their combination cannot vanish at any
+of these roots identically in $h$. Since the rescaled frame is still
+generic, this proves the assertion. Equation~\eqref{eq:amplitudes}
+now proves all three divisibilities on generic lines.
+
+For any of the three products $P_i$, expand the constructed denominator
+divided by $P_i(t)$ at $t=0$. Each coefficient is polynomial in the
+direction over the base field because $P_i(0)$ is a nonzero constant
+in the direction. Beyond the degree bound of the constructed denominator
+all coefficients vanish generically, hence on the entire irreducible
+cone. The series therefore truncates for every direction. This is
+why a new cancellation in the restricted amplitude cannot remove the
+constraint on its program denominator.
+\end{proof}
+
+
+\subsection{Finite witnesses and fourth powers}\label{sec:methods}
+
+The computations for the two multiplicative bounds use $p=65519$.
+Here and below the source \file{submission/directions.py} implements
+the specified tests using integer arithmetic. The frame, a slicing
+hyperplane with coefficient row $\eta$, and the direction for the
+eighteen-root test are specialized to
+\begingroup\small
+\[
+ F_*=\begin{pmatrix}
+21222&62119&9886&25875&42659&3164\\
+4747&53823&35119&6168&23965&38193\\
+3801&59618&33255&14070&2457&5632\\
+28419&27405&4578&15772&5944&36113\\
+27821&3873&54188&37057&8113&62092\\
+14630&41328&41119&38207&62109&4054
+\end{pmatrix},
+\]
+\begin{align*}
+\eta_*={}&(13992,62730,18258,57378,4468,8608,64366,\\
+          &\phantom{(}47579,16901,1574,14947,5218,65252,5406),\\
+ d_*={}&(9,-66,5,5,10,10,21,24,28,32,3,4,6,8).
+\end{align*}
+\endgroup
+The frame is invertible modulo $p$. Direction $d_*$ satisfies
+\eqref{eq:directions} over the integers and has $C_0\ne0$.
+
+For clarity about specializing the unknown directions, work over an
+algebraic closure of the function field in all generic parameters.
+Choose a valuation ring dominating the local ring of the parameter
+space over $\mathbb Z$ at the indicated finite point \cite{valuation}.
+Include any auxiliary generic parameters in this choice. We can
+normalize any projective vector by an entry of least valuation, so
+that it reduces to a nonzero vector over a residue field extending
+$\mathbb F_p$. Polynomial equations reduce along with it. All tests
+below work over arbitrary extensions of the stated finite field. We
+never require the hypothetical program to be evaluable in that field.
+
+Assign degree bounds to individual factors of $P_i(t)$. A fixed bracket
+gives one linear equation on direction coordinates. For a channel its
+linear coefficient is the sum of the three product derivatives and its
+quadratic coefficient the sum of the three products of slopes. Bound
+zero kills both, bound one kills just the quadratic coefficient. Include
+the sixteen quadrics of \eqref{eq:directions}. For any such system let
+$\mathcal K$ be the vector space of linear functionals on homogeneous
+degree-four polynomials annihilating the equations times all monomials
+of complementary degree. The evaluation vector $d^{[4]}$ of degree-four
+monomials at each solution $d$ belongs to $\mathcal K$.
+
+Compute this space by eliminating the linear equations first. In the
+remaining coordinates, multiply each quadric by all degree-two monomials
+and take the right kernel of the coefficient matrix. This is equivalent
+to working in the original coordinates by a linear change of basis.
+A nullity after reduction is an upper bound on the characteristic-zero
+nullity, by the nonzero minors in the original coordinates. We use two
+elementary consequences.
+\begin{itemize}
+\item A zero kernel leaves no projective point. With nullity one, one
+verified point gives all possibilities. With nullity two, two distinct
+verified points suffice. Indeed the fourth powers of any three distinct
+projective points are independent. To separate any one, multiply two
+linear forms, each vanishing at a different other point but nonzero at
+the chosen one, and extend to degree four.
+\item A point lying on a positive-dimensional component must have
+projective tangent dimension at least one \cite{tangent}. Equivalently
+the affine Jacobian kernel contains more than the radial direction.
+This rank condition is preserved on reducing a normalized point.
+\end{itemize}
+
+\section{The joint tier}\label{sec:joint}
+
+Suppose there are at most nine gates. We may pad with unused products.
+Take a nonzero constant combination of the outputs eliminating the
+coefficient of the ninth gate. This is possible because all subsequent
+operations are affine. If that combination involves $f_{124}$, the
+first eight gates have a denominator divisible by $P_2(t)$.
+
+By the projective dimension theorem \cite{projective},
+$\Pi_6\cap\mathcal X_0$ is nonempty. Every direction there allows
+denominator degree at most three after eight gates. However, ten of
+the thirteen factors of $P_2$ would have to be constant. For every one
+of the $\binom{13}{10}=286$ choices, the ten slope equations and the
+four entries of $C_0=0$ have rank fourteen at $F_*$. This is impossible.
+Consequently $f_{123}$ alone is available after eight gates.
+
+Next take a direction in $\Pi_7\cap\mathcal X$, again nonempty by
+dimension. The common denominators after eight and nine gates have
+degrees at most one and three. Thus
+\[
+                    \deg P_1\le1,\qquad \deg P_2\le3.
+\]
+There are 43 assignments with total degree budget three on $P_2$ and
+at most one spent on $P_1$, allowing zero or one for each bracket and
+zero, one or two for each channel. These cover smaller budgets too,
+since the three extra factors outside $P_1$ have total capacity four.
+
+Expand the regular series at the base point
+\[
+      P_1(t) f_{123}(t)=\frac{V(t)}{D(t)S(t)}
+                =\sum_{j\ge0} c_j(d)t^j.
+\]
+The coefficient $c_j$ is homogeneous of degree $j$ in the direction.
+The finite calculation forms $c_3$ by polarization, using interpolation
+at $0,\ldots,20$ for $V$ and $DS$, of degrees at most 20 and 10.
+The constant denominator is a unit. The following table gives the
+nullity on fourth powers, then the nullity after adding the equations
+$c_3(d)d_i=0$ for every free coordinate.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Initial nullity & Assignments & Final nullity\\
+\midrule
+0 & 10 & 0\\
+1 & 26 & 0\\
+2 & 7 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $c_3$ cannot vanish. If $\deg P_1=1$, the eighth common
+denominator must be proportional to $P_1$. Its numerator for $f_{123}$
+has degree at most two, a contradiction.
+
+If $P_1$ is constant, the series can have numerator degree two and
+denominator degree one. Comparing the third and fourth coefficients
+after multiplying by that affine denominator gives $c_3^2=c_2c_4$.
+Impose constancy of all the factors of $P_1$ alone. The fourth-power
+kernel has dimension two. The two independent directions listed as
+\file{STATIONARY} in the checker satisfy all these equations. At each,
+$c_4=0$ and $c_3\ne0$ modulo $p$, as checked by computing the series
+through order four. This exhausts the projective
+possibilities and rules out nine gates in the joint tier.
+
+
+\section{The alternating tier}\label{sec:alternate}
+
+\subsection{Forcing a family of directions}
+
+Again suppose there are nine gates, padding if necessary. Pick a point of
+$\Pi_6\cap\mathcal X_0$. An irreducible component $Y$ of
+$\Pi_6\cap\mathcal X$ through it has dimension at least one, since
+six linear equations cut a seven-dimensional variety
+\cite{projective}. All its directions have $\deg P_0(t)\le7$.
+
+The component cannot lie in $\mathcal X_0$. Otherwise it meets the next
+hyperplane of the prefix, so some direction in $\Pi_7\cap\mathcal X_0$
+has $\deg P_0(t)\le3$. Twelve of the fifteen factors would have to be
+constant. For all $\binom{15}{12}=455$ choices, the slope equations
+together with $C_0=0$ have rank fourteen at $F_*$. Thus $Y$ meets
+$\mathcal X_0$ and also extends outside it.
+
+Take the degrees of the individual factors generically on $Y$. These
+are upper bounds everywhere on $Y$ since coefficient vanishing is
+closed. If necessary increase them within their capacities until they
+sum to seven. For channel bounds $d_1,d_2,d_3\in\{0,1,2\}$ this leaves
+$5+d_1+d_2+d_3$ fixed brackets out of twelve. This gives
+\[
+           \sum_{d_1,d_2,d_3=0}^{2}
+                    \binom{12}{5+d_1+d_2+d_3}=13{,}311
+\]
+patterns. Dihedral relabelings of the six legs and interchange of the
+two kinds of bracket give 624 orbits. The action permutes the factors
+of $P_0$ up to signs, using complementary triples for the channels.
+It preserves the construction of $\mathcal X,\mathcal X_0$. A relabeling
+permutes columns of $F$. Interchanging the spinors uses the dual frame
+with the first and last row blocks exchanged, and sends $C_0$ to
+$-C_0^{\mathsf T}$. These transformations preserve genericity. We may
+therefore work in a representative pattern and test all 24 transformed
+amplitude formulas at the end.
+
+Let $\mathcal Z$ be the direction variety of a pattern, including
+\eqref{eq:directions}. Choose a generic linear functional $\ell$ on
+the four entries of $C_0$, specializing to the first entry. Then choose
+a generic slicing hyperplane $\eta d=0$, specializing to $\eta_*$.
+Since $Y$ is positive-dimensional and not contained in $\ell=0$,
+the slice meets $Y$ at a point with $\ell\ne0$. Indeed a general
+hyperplane lowers the dimension of $Y$ by one and cuts the proper
+closed subset $Y\cap\{\ell=0\}$ in smaller dimension, possibly missing
+it entirely.
+
+\subsection{Counting the possible mixed directions}
+
+For each pattern compute the fourth-power kernel on the slice of
+$\mathcal Z$, then, where needed, on $\mathcal Z\cap\mathcal X_0$
+without the slice. The first three rows of the following table use
+emptiness or the tangent test in Section~\ref{sec:methods}. In the
+third row the boundary kernel has dimension one. At its unique point
+the affine Jacobian kernel of $\mathcal Z$ has dimension one, using
+the pattern equations \emph{without} the additional boundary equations.
+This contradicts the existence of $Y$ through that point.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+First applicable test & Orbits\\
+\midrule
+Empty slice & 584\\
+No point on $\mathcal X_0$ & 15\\
+Isolated at the only boundary point & 7\\
+Only pure square contributions on the slice & 9\\
+Remaining cases & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are details of the fourth test. Work first in characteristic zero.
+The directions with $\alpha=0$, $U_0=C_0=0$ have only the five
+coordinates $\beta,V_0$. Call these pure square directions. On this
+subspace the only remaining quadratic constraint is $\det V_0=0$.
+Let $q$ count the fixed square brackets and the fixed channels together.
+\begin{itemize}
+\item For $q\le2$, even after the slice at least two linear coordinates
+remain. The degree-four quotient by a single quadric on two coordinates
+has dimension at least $5-3=2$. This gives at least two dimensions
+of pure square contributions in the full slice kernel by restriction
+of polynomials and duality.
+\item Suppose there are two fixed square edges whose three legs form
+one side of the sole fixed channel. There is a projective line of
+pure square directions fixing that entire triple. Indeed vary only the
+three square spinors on the complementary legs, by a common two-vector
+times the three coefficients of a dependence of their angular spinors.
+This preserves momentum. The two-vector gives two independent bracket
+directions since the unchanged square spinors span dimension two.
+All square minors vary affinely. In the dual frame the varying rows
+lie in the annihilator of the angular rows, so these directions have
+$C_0=0$ and $\rk V_0\le1$. The slice meets this line, giving at least
+one dimension of pure square contributions.
+\end{itemize}
+
+Such contributions lie in the kernel of contraction by $\ell$, meaning
+the map from degree-four functionals to degree-three functionals given
+by $L\mapsto (g\mapsto L(\ell g))$. A point with $\ell(d)\ne0$ contributes
+a fourth power outside that kernel. In nine cases the lower bound on
+the pure contribution already equals the entire upper bound from the
+finite slice, excluding such a point.
+
+In the last nine orbits the slice nullities are one in seven cases
+and two in two cases. For nullity one the checker recovers the
+projective point from its fourth power. For one of the two-dimensional
+kernels, two independent points, listed as \file{TWO}, exhaust the
+possibilities.
+
+The other two-dimensional kernel has at least one pure contribution
+in characteristic zero. It must have dimension exactly two there if
+the mixed solution exists. Its basis can be normalized by a two-column
+minor of least valuation, making the entries integral and preserving
+rank on reduction. It then spans the entire reduced kernel. Contraction
+by $\ell$ has rank one in characteristic zero and, by direct calculation,
+also in the residue field. A column with a unit entry therefore spans
+the contracted image before and after reduction. The cubic evaluation
+vector of our mixed point belongs to that line, since its fourth power
+contracts to $\ell(d)d^{[3]}$. Normalize $d$ projectively before reducing.
+Even if $\ell(d)$ reduces to zero, $d^{[3]}$ still reduces to a nonzero
+vector on the contracted line. This determines one projective point.
+Thus in all we have ten points to test, counting by orbit.
+
+\subsection{The seven-pole restriction}
+
+At each of the ten points $P_0(t)$ has degree seven and seven simple
+roots in $\mathbb F_p$. Its constant and leading coefficients are units,
+so before reduction the degree is also seven and the roots remain
+distinct on reduction. Write $N=P_0f_{135}=U/S$ on the selected line,
+with any relabeling understood. The final denominator is proportional
+to $P_0$, so $N$ must be a polynomial of degree at most eight.
+Its coefficients are integral at the chosen valuation by expansion
+at zero, since $S(0)$ is a unit.
+
+All three remaining gates must be divisions. A product takes a
+denominator degree bound $d-1$ to $2d-2$, one short of equality,
+and the deficit persists. Write the three quotient outputs as
+\[
+             P_1'/L_1,\qquad P_2'/L_2,\qquad P_3'/L_4 ,
+\]
+where $L_j$ is the numerator of the corresponding divisor in the
+previous common denominator. Equality forces degrees $1,2,4$,
+respectively. Their product is proportional to $P_0(t)$, so they
+are pairwise coprime. The last divisor is an affine combination of
+$t$ and the earlier quotient outputs. Likewise the final answer is
+an affine combination of all these wires. Clearing denominators and
+reducing modulo $L_2$ gives constants $\rho,\sigma$ with
+\[
+ L_4\equiv \rho L_1 P_2',\qquad
+ N\equiv \sigma L_1 P_2'L_4\pmod{L_2}.
+\]
+Coprimality forces $\rho\ne0$. Hence $N/L_4^2$ has equal values at
+the two roots of $L_2$. Taking $L_4$ monic does not change this test.
+The roots of $P_0$ are integral since its leading coefficient is a
+unit. The equality therefore survives reduction.
+
+The checker evaluates $U,S$ at $t=0,\ldots,22$ and interpolates $N$
+at nine arguments with $S\ne0$. Checking $NS=U$ at all 23 arguments
+suffices since $\deg U\le22$ and $\deg S\le6$. Of the 240 cases,
+120 fail this degree test. In each remaining case choose one root
+for $L_1$, two others for $L_2$ and the remaining four for $L_4$.
+All $120\cdot7\binom62=12{,}600$ comparisons fail. This excludes the
+alternating program with nine gates and proves the multiplicative
+part of Theorem~\ref{thm:main}.
+
+
+\section{Additions and subtractions}\label{sec:add}
+
+We now allow unlimited products, quotients and rational scalings.
+Only binary sums and differences are counted. The argument applies
+separately to $f_{135}$ and $f_{124}$, so it also applies to the joint
+program.
+
+\subsection{Seven parameters and twenty-three logarithmic forms}
+
+In this section use fresh independent parameters $x,y,v,a,b,c,d$.
+Consider the spinors
+\[
+ \lambda=\begin{pmatrix}
+ 1&0&1&1&1&1\\0&1&1&x&y&v
+ \end{pmatrix},\qquad
+ \widetilde\lambda=\begin{pmatrix}
+ -1-a-b&-y-a-bx&a&b&1&0\\
+ -1-c-d&-v-c-dx&c&d&0&1
+ \end{pmatrix}.
+\]
+Their row spaces annihilate each other. Put $z=(1,1,1,x,y,v)$ and
+normalize the brackets to
+\begin{equation}\label{eq:gauge}
+        a'_{ij}=\frac{a_{ij}}{z_i z_j},\qquad
+        b'_{ij}=\frac{z_i z_j b_{ij}}{b_{12}}.
+\end{equation}
+The six angular entries with labels $12,13,14,15,16,23$ and the
+square entry $12$ are now constants. Call the other 23 entries
+$g_1,\ldots,g_{23}$ in angular then square lexicographic order.
+
+The chart covers generic inputs up to independent leg scalings
+$(\lambda_i,\widetilde\lambda_i)\mapsto
+(t_i\lambda_i,t_i^{-1}\widetilde\lambda_i)$ and changes of bases of
+the two row planes. To see this, send the first three angular points
+on the projective line to the indicated points and normalize their
+representatives and the remaining columns by leg scalings. Make the
+last two square columns the identity by a change of basis. Momentum
+conservation fixes the first two square columns. Equation~\eqref{eq:gauge}
+itself uses only these transformations. At the bracket level a row
+basis change multiplies every minor on that side by one common scalar.
+Each amplitude in \eqref{eq:amplitudes} has a single weight under
+these scalings, as one can check term by term.
+
+We may thus first evaluate any proposed program at a generic
+\emph{constant} rational translate of the normalized chart under these
+scalings. Such a translate avoids identically zero program divisors.
+Indeed each nonvanishing requirement holds on a nonempty open subset
+of the product of chart and scaling parameters, and rational points
+are dense. The translate only multiplies the $g_i$ by constants.
+Relative to the original unnormalized chart the amplitude is multiplied
+by a unit on the open set where all thirty brackets are nonzero. We use
+this open set throughout.
+
+Let $\omega_i=\dl g_i=\dd g_i/g_i$. They span the seven differentials
+over the function field. For example $a'_{24},a'_{25},a'_{26}$
+recover $x,y,v$, then $b'_{56}$ recovers $b_{12}$, and the remaining
+square minors recover $a,b,c,d$. For a constant vector $w\in\Q^{23}$
+write $\gamma_w=\sum_i w_i\omega_i$. The rank here can also be checked
+after reduction at an ordinary point.
+
+\subsection{What the last addition can supply}
+
+Suppose there are at most five additions. Remove wires that vanish
+identically on the chosen translate, propagating zeros and constants.
+Factoring one summand from each remaining sum or difference, every
+wire becomes a Laurent monomial in the $g_j$ and the factors
+\begin{equation}\label{eq:ordered}
+ H_i=1+c_i m_i\prod_{j<i}H_j^{e_{ij}},\qquad
+ e_{ij}\in\mathbb Z ,
+\end{equation}
+up to a nonzero constant. Here $m_i$ is a Laurent monomial in the $g_j$
+and $c_i$ is rational. This follows by induction from closure under
+products and quotients.
+
+Take a maximal independent subset of the $\dl m_i$ for the first four
+additions, using independence over the function field. If there are
+fewer than four additions take all available indices. Complete this
+subset to four independent one-forms using some $\omega_j$. Write
+$\Omega$ for their exterior product. It is a nonzero four-form with
+constant coefficients in products of the $\omega_j$, and
+\begin{equation}\label{eq:ann}
+ \dim_{\Q}\{w\in\Q^{23}:\gamma_w\wedge\Omega=0\}\ \geq\ 4 .
+\end{equation}
+In fact the four chosen coefficient vectors are independent. Differentiating
+\eqref{eq:ordered} gives $\dl H_i\wedge\Omega=0$ for the first four
+factors.
+
+Call an irreducible divisor on our open set \emph{previously used} if
+some one of those factors has nonzero order there. At such a divisor
+with local defining polynomial $p$, the form $\dl p\wedge\Omega$ is
+regular at its generic point. Indeed $H_i=p^s u$ there with $u$ a unit
+and $s\ne0$, so $s\,\dl p\wedge\Omega=-\dl u\wedge\Omega$.
+This argument takes place in characteristic zero.
+
+Write $N=U$ or $J$. On this open set $f$ is $N/Q$ times a unit.
+There are two possibilities.
+\begin{enumerate}
+\item All genuine zero divisors of $f$ were previously used. Then
+$Q\,\dl N\wedge\Omega$ is regular. At any remaining factor of $N$,
+$Q$ vanishes and removes the possible simple pole.
+\item Some genuine zero divisor was unused. At that divisor every
+earlier factor in \eqref{eq:ordered} is a unit. The fifth factor must
+exist and have positive order, and its exponent in $f$ must be positive.
+At any other unused divisor this fifth factor is again one plus a unit
+and cannot have a pole. Thus every genuine pole was previously used,
+and $N\,\dl Q\wedge\Omega$ is regular.
+\end{enumerate}
+Equivalently, after clearing denominators made of primitive brackets,
+one of the following coefficientwise polynomial divisibilities holds.
+\begin{equation}\label{eq:divide}
+   N\mid Q\,\dd N\wedge\Omega
+       \qquad\text{or}\qquad
+   Q\mid N\,\dd Q\wedge\Omega .
+\end{equation}
+Here and below the notation allows multiplication by a sufficiently
+large product of primitive brackets. The argument uses orders of
+irreducible factors, so repeated factors and factors common to $N,Q$
+are allowed.
+
+\subsection{Passing only the necessary conditions to a finite field}
+
+The remaining checks take place over $\F=\mathbb F_{101}$. We first
+describe how to represent $\Omega$ economically. An identity
+$\sum_{i=1}^{t} c_i u_i=0$ of nonzero monomials with nonzero constant
+coefficients yields the relation
+\begin{equation}\label{eq:wedge}
+   \bigwedge_{i=2}^{t}\big(\dl u_i-\dl u_1\big)=0 .
+\end{equation}
+Divide by $u_1$ and differentiate to see the dependence. Use the
+three-term Plücker identities in each bracket family and the 36 equations
+$\sum_k a_{ik}b_{kj}=0$, discarding identically zero terms. All terms
+in a given identity have the same weight. Thus \eqref{eq:wedge} can
+use the normalized entries, with the seven constant entries omitted.
+Wedge these relations with coordinate forms up to the desired degree.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Degree & Formal columns & Relation rank modulo 101 & Columns retained\\
+\midrule
+3 & 1,771 & 419 & 1,352\\
+4 & 8,855 & 3,998 & 4,857\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A pivot minor nonzero modulo 101 is nonzero over $\Q$. In particular the
+retained degree-four columns span the required forms in characteristic
+zero. We need no assertion that these are all universal relations.
+Express $\Omega$ there and scale its coefficient vector to be integral
+at 101 with at least one unit entry. Independently, choose four
+annihilators in \eqref{eq:ann} and normalize their row basis by a
+four-column minor of least 101-adic valuation. Cramer's rule gives
+integral entries at 101, with the four columns forming the identity.
+Thus the four annihilators stay independent after reduction.
+
+All logarithmic forms have polynomial denominators built from primitive
+brackets. After clearing them, the annihilation equations are polynomial
+identities integral at 101. So are the divisibilities
+\eqref{eq:divide}, by Gauss's lemma since $N$ and $Q$ have nonzero
+reductions. Nonvanishing follows, for instance, from the samples in
+the tests below. More explicitly, a denominator in the quotient
+divisible by 101 could be cleared minimally and then reduced, forcing a
+product of two nonzero polynomials to vanish over $\F$. We have reduced
+conditions on a finite vector of coefficients. No circuit, rational
+program constant or intermediate divisor has to survive at 101.
+
+At a sample with $N=0$, $Q\ne0$ and $\dd N\ne0$, the first condition
+forces $\Omega$ to restrict to zero on $\ker\dd N$. The second condition
+gives the corresponding restriction on $\ker\dd Q$ at $Q=0$, $N\ne0$,
+$\dd Q\ne0$. All sampled primitive brackets are units. In either case
+wedging by the nonzero normal vanishes precisely when the tangential
+restriction vanishes. We next rule out both alternatives.
+
+\section{The finite obstruction}\label{sec:finite}
+
+We give the calculations and their logical role separately. All ranks
+in this section are over $\F$. The small sample generator, row reduction
+and exterior products are in \file{submission/}. The tests are finite
+witnesses to impossibility. They use no sampling probability estimate.
+
+\subsection{Restriction and annihilator matrices}
+
+Given a basis of a tangent space of dimension $s$, form the $s\times23$
+matrix of the $\omega_i$ on that basis. Each degree-$k$ column is the
+list of $\binom{s}{k}$ minors on its $k$ coordinate indices. Stack the
+columns vertically over all sample points, using $s=6$ on a hypersurface
+and $s=7$ at an ordinary point.
+
+For a coefficient space $K$ of four-forms, define
+\[
+  B_K(k,w)=\bigl(\gamma_w\wedge\Omega_k
+                 \text{ at the ordinary samples}\bigr),
+       \qquad k\in K,\quad w\in\F^{23}.
+\]
+The right hand side is a stack of five-form evaluations. A genuine
+annihilator lies in $\ker B_K(k,\cdot)$. It is safe to replace the
+flattened evaluation matrix by any basis of its row space.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Restriction & Degree & Samples & Rank & Kernel dimension\\
+\midrule
+$U=0$, $Q\ne0$ & 4 & 400 & 4,855 & 2\\
+$J=0$, $Q\ne0$ & 4 & 400 & 4,855 & 2\\
+$Q=0$, $UJ\ne0$ & 4 & 400 & 4,832 & 25\\
+$Q=0$, $UJ\ne0$ & 3 & 110 & 1,351 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each of the first two rows take $K$ to be the two-dimensional
+kernel. Evaluate $B_K$ at 50 ordinary points and test all 102
+projective choices $[1:t]$ and $[0:1]$. The largest nullity of
+$B_K(k,\cdot)$ is three for $U$ and two for $J$. Neither permits four
+independent annihilators. This excludes the first alternative in
+\eqref{eq:divide}.
+
+\subsection{The 25-dimensional pole kernel}
+
+Let $K$ now be the third row's kernel and $V_0=\F^{23}$. Use 120
+ordinary samples, and write $B=B_K$ in this section only. The flattened
+map $K\otimes V_0\to\F^{120\binom{7}{5}}$ has rank 259. Compress its
+target to its image $Y_0$.
+
+Here is a reduction of the search from 25 parameters to three. It uses
+a linear map $G:V_0\to K$ of rank 22 with
+\begin{equation}\label{eq:alternating}
+           B(Gv,w)=-B(Gw,v),\qquad B(Gv,v)=0.
+\end{equation}
+To find $G$, take the three-form $\theta$ from the last row of the table.
+Let $\mathcal A$ evaluate the 25 basis four-forms at the ordinary points
+and let $\mathcal S$ evaluate $\gamma_v\wedge\theta$ as a function of $v$.
+Both $\mathcal A$ and $[\mathcal A\ \mathcal S]$ have rank 25.
+Solve $\mathcal A G=-\mathcal S$. The checker also verifies
+\eqref{eq:alternating} directly. Only these finite matrices are needed.
+
+Let $g$ generate $\ker G$. Choose a complement to $\im G$ in $K$
+with basis matrix $H_0$ of three columns. Write $k=Gv+H_0z$.
+In the quotient of $Y_0$ by the 208-dimensional span of the values
+$B(Gv,w)$, the map $B(k,\cdot)$ depends only on $z$. If $z\ne0$,
+the $101^2+101+1$ projective choices give the following exact counts.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Nullity in the quotient & 2 & 3 & 11\\
+\midrule
+Projective classes & 9,999 & 303 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Projection cannot decrease nullity. Therefore either $z=0$ or $z$ is
+proportional to the single exceptional representative $z_*$. Put
+$h=H_0z_*$. Direct evaluation gives $B(h,g)=0$.
+
+\subsection{Excluding a pencil of simple bivectors}
+
+We are left with $k=Gv+c h$. On the 23-dimensional space
+$L_0=(V_0/\langle g\rangle)\oplus\F e$ define the alternating map
+\[
+ \mathcal C(\bar v,\bar w)=B(Gv,w),\qquad
+ \mathcal C(e,\bar w)=B(h,w).
+\]
+It is well-defined by \eqref{eq:alternating} and $B(h,g)=0$.
+Its kernel $E_0$ as a map on $\ext{2}L_0$ has dimension 33.
+
+If $k\ne0$ has four independent annihilators, their images in
+$V_0/\langle g\rangle$ span at least three dimensions. Taking the exterior
+product with $\bar v+c e\ne0$ loses at most one more dimension.
+The resulting subspace lies in $E_0$. It contains a two-dimensional
+space in which every element is a simple bivector, meaning a single
+exterior product. We call such a two-space a pencil.
+
+To exclude a pencil, choose coordinates $y\in\F^{33}$ on $E_0$. Write
+$p_{ij}(y)$ for the 253 coordinates of the resulting bivector. A simple
+bivector satisfies
+\[
+       p_{ij}p_{kl}-p_{ik}p_{jl}+p_{il}p_{jk}=0
+              \quad (i<j<k<l).
+\]
+Replace $y_i y_j$ by entries of a symmetric matrix. Each diagonal
+coefficient is used once, and the two orders of an off-diagonal entry
+are combined. The linear equations have rank 517 on 561 coordinates,
+leaving a 44-dimensional space $\mathcal S_2$.
+
+Now consider symmetric three-index arrays with each matrix slice in
+$\mathcal S_2$. With a basis $S_1,\ldots,S_{44}$ of $\mathcal S_2$ write
+\[
+        T_{ijk}=\sum_{\nu=1}^{44} H_{i\nu}(S_\nu)_{jk}.
+\]
+Impose $T_{ijk}=T_{jik}$ for $i<j$ and all $k$. The matrix has rank
+1,408 on $33\cdot44=1,452$ coordinates. On the remaining 44-dimensional
+space, contraction in the first index by the following covector has
+rank 44 in the checker's basis.
+\[
+\begin{split}
+ (&98,60,83,40,39,97,30,13,93,88,87,85,82,7,24,83,92,\\
+  &1,73,47,71,75,39,44,55,53,82,35,90,16,52,27,47).
+\end{split}
+\]
+
+If a nonzero $y$ in this covector's kernel gave a simple bivector, then
+$y\otimes y\otimes y$ would be a nonzero admissible tensor killed by
+contraction. This contradicts injectivity. Every two-dimensional space
+meets the covector's kernel nontrivially. Thus $E_0$ contains no pencil.
+This excludes the pole alternative in \eqref{eq:divide} and completes
+the proof of Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{Reproduction and limits}
+
+The companion archive runs offline with Python 3.10 or later and a C++17
+compiler. From its root, \file{python3 -IBS verify.py} checks both
+certificates and the audits. The line audit lifts all eleven witness
+directions to explicit spinors and compares all three formulas with
+the benchmark evaluator \cite{oracle} in 6,072 modular cases. It also
+checks all 944 test directions for the joint series through degree four
+by direct truncated arithmetic. A separate integer calculation on
+six-dimensional spaces of pairs of bivectors tests 72 lines and 7,560
+further root assignments. The rational evaluator agrees at 26 regular
+arguments per line and 256 further inputs. Finally, interpolation
+reconstructs all 1,530 matrices of logarithmic differentials.
+These checks audit implementation and signs. The lower bounds follow from the
+algebraic arguments and the exact rank and nonvanishing certificates.
+
+For the additive bound, the sample stream uses unsigned 32-bit
+updates $s\gets s\mathbin{\mathrm{xor}}(s\ll13)$,
+$s\gets s\mathbin{\mathrm{xor}}(s\gg17)$,
+$s\gets s\mathbin{\mathrm{xor}}(s\ll5)$ in that order. One pass through
+the three shifts gives one residue modulo 101. Use seven consecutive residues as
+chart parameters. Reject any zero primitive bracket, and on a requested
+hypersurface require the stated zero and nonzero tests and a nonzero
+normal. Eliminate the first nonzero coordinate of the normal.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Matrix & Restriction seed & Ordinary seed\\
+\midrule
+Zero of $U$ & 91 & 98\\
+Zero of $J$ & 192 & 199\\
+Common pole, degree four & 117 & 501\\
+Common pole, degree three & 716 & 501\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two additive pole calculations share the same 120 ordinary points. The rank
+checks require no independence assumption on the sampled points.
+
+The comparison circuits in the first table leave a substantial interval
+of possible costs. In particular these results do not imply that either
+lower endpoint is attainable. The separate bounds on $m$ and $a$ allow
+the other kind of arithmetic without limit. A sharper joint analysis
+could exploit the cost of the affine recombinations used in
+Section~\ref{sec:mult}.
+
+\paragraph{Research and computation.}
+OpenAI Codex (GPT-6) assisted in developing the arguments, writing the
+verification programs and drafting the manuscript. The companion
+repository contains the sources, exact outputs and research log.
+The benchmark's own checker evaluates proposed circuits. The lower
+bounds here require review of the proofs together with the finite
+calculations.
+
+\begin{thebibliography}{9}
+\bibitem{problem} D. Belenky.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1108}{Minimal-operation prime-independent $\Q$-SLP evaluation of six-gluon tree-level NMHV scattering amplitudes}.
+\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-90115}{Physics Commons PC-90115}, issue \#1108, 2026.
+\bibitem{benchmark} D. Belenky.
+\href{https://github.com/radiatus-generis/six-gluon-amplitude-slp/tree/d9de6e4b5b86f9752d3da2d39a85850bb1c0368d}{\file{six-gluon-amplitude-slp-v1}}.
+Benchmark and circuit checker, revision \file{d9de6e4b5b86}, 2026.
+\bibitem{oracle} D. Belenky.
+\href{https://github.com/radiatus-generis/six-gluon-amplitude-slp/blob/d9de6e4b5b86f9752d3da2d39a85850bb1c0368d/src/oracle.py#L358-L418}{Rational six-gluon reference evaluators}.
+\file{src/oracle.py} in \cite{benchmark}.
+\bibitem{qian} Q. Qian.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1686}{41 multiplications or divisions for the alternating six-gluon amplitude}.
+Physics Commons, issue \#1686, 2026.
+\bibitem{zhang} X. Zhang and Z. Cui.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1710}{Six-gluon circuits at $(41,64)$ and $(89,126)$ combined, with paired-channel lower bounds}.
+Physics Commons, issue \#1710, 2026.
+\bibitem{projective} The Stacks Project Authors.
+\href{https://stacks.math.columbia.edu/tag/0B2N}{Projective space},
+Lemmas 33.34.2 and 33.34.3, Tag 0B2N. Apply the affine component
+bound on a chart for the component through a prescribed point.
+\bibitem{valuation} The Stacks Project Authors.
+\href{https://stacks.math.columbia.edu/tag/00I8}{Valuation rings},
+Lemma 10.50.2, Tag 00I8.
+\bibitem{tangent} The Stacks Project Authors.
+\href{https://stacks.math.columbia.edu/tag/0C2G}{Embedding dimension},
+Section 33.46, Tag 0C2G.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,8 @@
+2026-12-17 20:43:52 UTC
+set -e
+clang++ -O3 -std=c++17 -Wall -Wextra -pedantic -fsanitize=undefined -fno-sanitize-recover=all release/submission/additions.cpp -o tmp/slp/check/ubsan
+nice -n 10 tmp/slp/check/ubsan >tmp/slp/check/ubsan.txt
+sed -n '/^degree 4 /,/^PASS  add_sub/p' release/check_output.txt | diff -u - tmp/slp/check/ubsan.txt
+echo 'PASS  UBSan run agrees with the release.'
+PASS  UBSan run agrees with the release.
+2026-12-17 20:47:11 UTC

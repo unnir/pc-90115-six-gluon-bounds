@@ -1,0 +1,19 @@
+2026-12-17 20:20:29 UTC
+nice -n 10 tmp/py work/slp/kernelodd.py 4 120 400 0; nice -n 10 tmp/py work/slp/constlog.py 95 4 400 0 >tmp/slp/ppoles; head -c 360 tmp/slp/ppoles
+basis (4857, 25) pairs 325
+conditions 210
+linear (4200, 25) quadratics (25200, 325) time 2.671194041031413
+linear rank 25 gap 0 sec 0.0
+quadratic rank 38 gap 287 sec 0.04
+Traceback (most recent call last):
+  File "work/slp/constlog.py", line 31, in <module>
+    if __name__=="__main__":annihilator(int(sys.argv[1]),int(sys.argv[2]),list(map(int,sys.argv[3:])))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "work/slp/constlog.py", line 28, in annihilator
+    B=G[:,:N].astype(np.int32)+a*G[:,N:].astype(np.int32)
+      ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (1995,23) (1995,552) 
+rank 259 gap 316 sec 0.01
+common tensor nullspace (575, 316)
+0 3 [[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 100, 0, 0, 0, 100, 100, 0, 0, 0, 1, 0, 0, 100, 0, 1]]
+1 3 [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 02026-12-17 20:20:34 UTC

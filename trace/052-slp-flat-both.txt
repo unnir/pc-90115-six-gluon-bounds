@@ -1,0 +1,10 @@
+2026-12-17 19:47:32 UTC
+sed -e 's/in range(1,steps)/in range(4,steps)/' -e 's/done.update(i for i,v in enumerate(ct) if not v)/if sum(ct)==0: done.update(range(2))/' work/slp/flatfind.py > work/slp/flatboth.py
+nice -n 10 python3.12 -B work/slp/flatboth.py 31 6 300
+tmp/slp/g31-19 [0, 0]
+total=954369 time=4.78019
+2:1 7:44 8:277 9:988 10:1635 11:2889 12:9784 13:32068 14:88719 15:184726 16:268919 17:246916 18:117403 
+2:1 7:237 8:999 9:1411 10:3509 11:16826 12:60788 13:161066 14:285002 15:293868 16:130662 
+ bad [0, 0]
+checked 19 top [((2, 0), 2), ((33, 32), 1), ((0, 1), 1), ((33, 33), 1), ((32, 33), 1)] full Counter({(0, 0): 1})
+2026-12-17 19:47:42 UTC

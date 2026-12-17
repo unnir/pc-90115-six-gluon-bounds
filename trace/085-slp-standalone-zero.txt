@@ -1,0 +1,10 @@
+2026-12-17 20:28:51 UTC
+clang++ -O3 -march=native -Wall -Wextra -std=c++17 -Irelease/submission tmp/slp/check/zero.cpp -o tmp/slp/check/zero && time nice -n 10 tmp/slp/check/zero
+degree 4   columns 8855   relation rank 3998   retained 4857
+degree 3   columns 1771   relation rank 419   retained 1352
+  restrictions on 400 samples   rank 4855   kernel 2
+  102 projective vectors   maximum annihilator dimension 3
+  restrictions on 400 samples   rank 4855   kernel 2
+  102 projective vectors   maximum annihilator dimension 2
+nice -n 10 tmp/slp/check/zero  70.28s user 0.72s system 84% cpu 1:23.56 total
+2026-12-17 20:30:17 UTC
